@@ -684,3 +684,28 @@ def test_solutions_link_didacine_guide(db):
     assert g["url"] == "https://didacine.com/klaus/?utm_source=quiz&utm_medium=soluciones"
     assert sol["questions"][1]["guide"] is None   # mismo título, otro año: no es la misma película
     assert sol["questions"][2]["guide"] is None   # sin película
+
+
+def test_streak_freeze(db):
+    """Cada 7 días seguidos se gana un comodín, que cubre un día sin jugar."""
+    import datetime as dt
+    start = dt.date(2027, 1, 4)
+    days = [(start + dt.timedelta(days=i)).isoformat() for i in range(10)]
+    for i, d in enumerate(days):
+        make_challenge(db, d, make_questions(db, start=7000 + i * 10))
+    p = Player(db)
+    p.register("comodinera", today=days[0])
+    for d in days[:7]:
+        p.play(d, PERFECT)
+    prof = p.call("select get_my_profile()", today=days[6])
+    assert prof["streak_current"] == 7 and prof["streak_freezes"] == 1
+    # Se salta el día 8 (days[7]); el día de gracia mantiene la racha
+    prof = p.call("select get_my_profile()", today=days[8])
+    assert prof["streak_current"] == 7
+    p.play(days[8], PERFECT)
+    prof = p.call("select get_my_profile()", today=days[8])
+    assert prof["streak_current"] == 8 and prof["streak_freezes"] == 0
+    assert prof["streak_freeze_used_on"] == days[7]
+    # Sin comodín, saltarse otro día sí la rompe
+    prof = p.call("select get_my_profile()", today=days[9])
+    assert prof["streak_current"] == 8

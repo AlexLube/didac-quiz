@@ -21,6 +21,7 @@ class Profile {
   final String authMethod;
   final int streakCurrent;
   final int streakBest;
+  final int streakFreezes;
   final bool canRestoreStreak;
   final int? streakLost;
   final DateTime locationChangeAvailableOn;
@@ -36,6 +37,7 @@ class Profile {
         authMethod = (j['auth_method'] ?? 'password') as String,
         streakCurrent = asInt(j['streak_current']),
         streakBest = asInt(j['streak_best']),
+        streakFreezes = asInt(j['streak_freezes']),
         canRestoreStreak = j['can_restore_streak'] == true,
         streakLost = j['streak_lost'] == null ? null : asInt(j['streak_lost']),
         locationChangeAvailableOn =

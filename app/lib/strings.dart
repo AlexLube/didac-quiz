@@ -15,6 +15,10 @@ class Strings {
       'es': 'Esta compilación no tiene configurado el servidor (SUPABASE_URL y SUPABASE_ANON_KEY).',
       'en': 'This build has no server configured (SUPABASE_URL and SUPABASE_ANON_KEY).'
     },
+    'streak_freeze_hint': {
+      'es': 'Comodín de racha: cubre un día sin jugar. Ganas uno cada 7 días seguidos.',
+      'en': 'Streak freeze: covers one missed day. You earn one every 7 days in a row.'
+    },
     // Mascota y niveles
     'mascot_hello': {'es': '¡Hola! ¿Listo para el reto de hoy?', 'en': 'Hi! Ready for today\'s challenge?'},
     'mascot_continue': {'es': 'Te queda la partida a medias. ¡A por ella!', 'en': 'Your game is half done. Let\'s finish it!'},

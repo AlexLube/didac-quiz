@@ -253,7 +253,7 @@ class _TodayTabState extends State<TodayTab> {
                 ],
               ),
               const Spacer(),
-              if (profile != null) _StreakChip(profile.streakCurrent),
+              if (profile != null) _StreakChip(profile.streakCurrent, freezes: profile.streakFreezes),
             ],
           ),
           const SizedBox(height: 16),
@@ -431,7 +431,8 @@ class _Pill extends StatelessWidget {
 
 class _StreakChip extends StatelessWidget {
   final int streak;
-  const _StreakChip(this.streak);
+  final int freezes;
+  const _StreakChip(this.streak, {this.freezes = 0});
 
   @override
   Widget build(BuildContext context) {
@@ -450,6 +451,16 @@ class _StreakChip extends StatelessWidget {
           const Icon(Icons.local_fire_department_rounded, color: AppColors.gold, size: 20),
           const SizedBox(width: 4),
           Text('$streak', style: AppFonts.marquee(24)),
+          if (freezes > 0) ...[
+            const SizedBox(width: 8),
+            Tooltip(
+              message: tr('streak_freeze_hint'),
+              child: Row(mainAxisSize: MainAxisSize.min, children: [
+                const Icon(Icons.ac_unit_rounded, color: Color(0xFF8FD8FF), size: 16),
+                Text('$freezes', style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 13)),
+              ]),
+            ),
+          ],
         ],
       ),
     );
