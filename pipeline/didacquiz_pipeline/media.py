@@ -187,6 +187,25 @@ def attribution(info: dict, lang: str = "es") -> str:
 # ---------------------------------------------------------------------------
 # Copia a Supabase Storage
 # ---------------------------------------------------------------------------
+def _get_with_retries(url: str, retries: int = 5) -> requests.Response:
+    """GET con espera creciente: Wikimedia responde 429 si se piden muchas imágenes seguidas."""
+    last: Exception | None = None
+    for attempt in range(retries):
+        try:
+            r = requests.get(url, headers=UA, timeout=60)
+            if r.status_code == 200:
+                return r
+            last = RuntimeError(f"HTTP {r.status_code}")
+            if r.status_code not in (429, 500, 502, 503, 504):
+                break
+            wait = int(r.headers.get("Retry-After", "0") or 0) or 4 * (attempt + 1)
+        except requests.RequestException as e:
+            last = e
+            wait = 4 * (attempt + 1)
+        time.sleep(min(wait, 60))
+    raise RuntimeError(f"no se pudo descargar {url[:90]}: {last}")
+
+
 class MediaStore:
     def __init__(self, supabase_url: str, headers: dict, bucket: str = "media"):
         self.url = supabase_url.rstrip("/")
@@ -219,8 +238,7 @@ class MediaStore:
         path = "img/" + hashlib.sha1(url.encode()).hexdigest()[:20] + ".jpg"
         if self.exists(path):
             return self.public_url(path)
-        r = requests.get(url, headers=UA, timeout=60)
-        r.raise_for_status()
+        r = _get_with_retries(url)
         ctype = r.headers.get("Content-Type", "image/jpeg").split(";")[0]
         return self.put(path, r.content, ctype)
 

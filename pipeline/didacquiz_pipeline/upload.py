@@ -59,6 +59,7 @@ class Supabase:
         from .media import MediaStore
         store = MediaStore(self.url, self.h)
         out = []
+        errors: dict[str, int] = {}
         for q in questions:
             q = dict(q)
             try:
@@ -78,9 +79,17 @@ class Supabase:
                     q["media_start_ms"] = 0
             except Exception as e:  # noqa: BLE001 - sin su medio, la pregunta no se usa
                 print(f"  aviso: no se pudo copiar el medio de {q['external_id']}: {e}")
+                errors[str(e)[:80]] = errors.get(str(e)[:80], 0) + 1
                 continue
             out.append(q)
-        print(f"  medios copiados: {len(needs) - (len(questions) - len(out))}/{len(needs)}")
+        kept = len(needs) - (len(questions) - len(out))
+        print(f"  medios copiados: {kept}/{len(needs)}")
+        for msg, n in sorted(errors.items(), key=lambda kv: -kv[1])[:5]:
+            print(f"  motivo frecuente ({n}): {msg}")
+        # Si casi todos los medios fallan, es un problema de red o de límites, no de las
+        # preguntas: mejor parar que publicar retos sin multimedia.
+        if len(needs) >= 20 and kept < 0.6 * len(needs):
+            raise RuntimeError(f"Solo se copiaron {kept} de {len(needs)} medios; se cancela la subida")
         return out
 
     def used_external_ids(self) -> set[str]:
