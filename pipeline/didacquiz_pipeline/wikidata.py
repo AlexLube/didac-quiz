@@ -274,6 +274,8 @@ SELECT ?award WHERE { ?award rdfs:label "Goya Award for Best Film"@en } LIMIT 1
 def fetch_films(min_links: int = 20, cast_per_film: int = 4, verbose: bool = True) -> list[Film]:
     films: dict[str, Film] = {}
     decades = [(1895, 1930)] + [(y, y + 10) for y in range(1930, 2030, 10)]
+    skipped: list[str] = []
+
     def _range(y0: int, y1: int, lo: int = min_links, hi: int = 100000) -> list[dict]:
         """Si Wikidata no puede con una década, se pide en tramos más cortos
         (primero por años y, para un solo año, por número de enlaces)."""
@@ -288,7 +290,15 @@ def fetch_films(min_links: int = 20, cast_per_film: int = 4, verbose: bool = Tru
                 mid = lo + max(1, (min(hi, 400) - lo) // 2) if hi > 400 else (lo + hi) // 2
                 print(f"  Wikidata lento en {y0} con enlaces {lo}-{hi}: se divide por popularidad")
                 return _range(y0, y1, lo, mid) + _range(y0, y1, mid, hi)
-            raise
+            # Un tramo mínimo que Wikidata no devuelve: se omite en vez de perder horas
+            # reintentando; si fallan muchos, es una caída de Wikidata y se aborta.
+            skipped.append(f"{y0}-{y1} enlaces {lo}-{hi}")
+            print(f"  AVISO: se omite el tramo {y0}-{y1} (enlaces {lo}-{hi}): Wikidata no responde")
+            if len(skipped) > 6:
+                raise RuntimeError(
+                    f"Wikidata falla en demasiados tramos ({len(skipped)}); parece una caída. "
+                    "Se cancela para no malgastar horas; vuelve a lanzarlo más tarde.")
+            return []
 
     for y0, y1 in decades:
         rows = _range(y0, y1)
