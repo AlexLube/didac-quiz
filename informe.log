@@ -1,0 +1,47 @@
+2026-11-13: 5 multimedia: video(trailer_director), image_choice(still), video(trailer_year), odd_images(odd_images), image_reveal(location_photo)
+2026-11-14: 5 multimedia: video(trailer_year), image_choice(still), video(trailer_director), odd_images(odd_images), image_reveal(location_photo)
+2026-11-15: 5 multimedia: image_choice(still), image_choice(actor_photo), video(trailer_year), video(trailer_director), image_choice(location_photo)
+2026-11-16: 6 multimedia: video(trailer_director), image_choice(actor_photo), video(trailer_year), image_reveal(still), odd_images(odd_images), image_choice(location_photo)
+2026-11-17: 0 multimedia: —
+2026-11-18: 0 multimedia: —
+2026-11-19: 0 multimedia: —
+2026-11-20: 0 multimedia: —
+2026-11-21: 0 multimedia: —
+2026-11-22: 0 multimedia: —
+2026-11-23: 0 multimedia: —
+2026-11-24: 0 multimedia: —
+2026-11-25: 1 multimedia: image_choice(location_photo)
+2026-11-26: 0 multimedia: —
+2026-11-27: 0 multimedia: —
+2026-11-28: 0 multimedia: —  <- hoy
+2026-11-29: 5 multimedia: video(trailer_year), audio(soundtrack), image_reveal(location_photo), image_choice(still), odd_images(odd_images)
+2026-11-30: 5 multimedia: video(trailer_director), audio(soundtrack), video(trailer_year), odd_images(odd_images), image_reveal(still)
+2026-12-01: 6 multimedia: video(trailer_director), image_reveal(still), video(trailer_year), audio(soundtrack), odd_images(odd_images), image_choice(location_photo)
+2026-12-02: 5 multimedia: video(trailer_year), image_choice(actor_photo), image_reveal(still), image_reveal(location_photo), odd_images(odd_images)
+2026-12-03: 7 multimedia: video(trailer_director), image_choice(actor_photo), image_reveal(still), video(trailer_year), video(trailer_director), image_choice(location_photo), odd_images(odd_images)
+2026-12-04: 5 multimedia: video(trailer_director), image_choice(actor_photo), video(trailer_year), image_reveal(location_photo), image_reveal(still)
+2026-12-05: 5 multimedia: video(trailer_director), video(trailer_year), image_reveal(still), image_choice(location_photo), odd_images(odd_images)
+2026-12-06: 5 multimedia: video(trailer_director), image_reveal(location_photo), video(trailer_year), image_reveal(still), audio(soundtrack)
+2026-12-07: 5 multimedia: video(trailer_director), image_reveal(still), video(trailer_year), odd_images(odd_images), image_choice(location_photo)
+2026-12-08: 5 multimedia: video(trailer_director), video(trailer_year), image_reveal(location_photo), image_reveal(still), odd_images(odd_images)
+2026-12-09: 5 multimedia: image_reveal(location_photo), image_choice(still), video(trailer_year), audio(soundtrack), odd_images(odd_images)
+2026-12-10: 7 multimedia: video(trailer_director), image_choice(actor_photo), image_choice(still), video(trailer_director), video(trailer_year), image_choice(location_photo), odd_images(odd_images)
+2026-12-11: 5 multimedia: image_reveal(location_photo), video(trailer_year), image_reveal(still), video(trailer_director), odd_images(odd_images)
+2026-12-12: 5 multimedia: video(trailer_year), image_choice(location_photo), image_reveal(still), video(trailer_director), odd_images(odd_images)
+2026-12-13: 5 multimedia: image_reveal(still), image_choice(actor_photo), video(trailer_director), image_choice(location_photo), odd_images(odd_images)
+2026-12-14: 5 multimedia: video(trailer_director), image_choice(actor_photo), image_reveal(still), image_choice(location_photo), odd_images(odd_images)
+2026-12-15: 5 multimedia: video(trailer_director), image_choice(actor_photo), image_reveal(still), image_choice(location_photo), odd_images(odd_images)
+2026-12-16: 5 multimedia: image_reveal(location_photo), image_choice(actor_photo), video(trailer_director), image_choice(still), odd_images(odd_images)
+2026-12-17: 7 multimedia: video(trailer_director), image_choice(still), image_choice(still), video(trailer_director), image_choice(actor_photo), video(trailer_year), odd_images(odd_images)
+2026-12-18: 5 multimedia: audio(soundtrack), video(trailer_director), image_choice(still), image_choice(location_photo), odd_images(odd_images)
+2026-12-19: 5 multimedia: video(trailer_director), video(trailer_year), image_choice(actor_photo), image_reveal(still), odd_images(odd_images)
+2026-12-20: 6 multimedia: video(trailer_director), audio(soundtrack), image_reveal(still), image_reveal(location_photo), video(trailer_year), odd_images(odd_images)
+2026-12-21: 5 multimedia: image_choice(still), video(trailer_director), image_choice(actor_photo), video(trailer_year), odd_images(odd_images)
+2026-12-22: 6 multimedia: video(trailer_director), video(trailer_year), image_choice(still), image_choice(actor_photo), audio(soundtrack), odd_images(odd_images)
+2026-12-23: 5 multimedia: video(trailer_director), image_choice(location_photo), image_reveal(still), video(trailer_year), odd_images(odd_images)
+2026-12-24: 7 multimedia: image_choice(actor_photo), video(trailer_director), video(trailer_director), image_reveal(still), image_choice(location_photo), video(trailer_year), odd_images(odd_images)
+2026-12-25: 5 multimedia: image_reveal(location_photo), image_choice(still), video(trailer_year), video(trailer_director), odd_images(odd_images)
+2026-12-26: 5 multimedia: video(trailer_year), image_choice(still), video(trailer_director), image_choice(actor_photo), odd_images(odd_images)
+2026-12-27: 5 multimedia: image_reveal(still), video(trailer_director), video(trailer_year), image_choice(actor_photo), odd_images(odd_images)
+2026-12-28: 5 multimedia: image_choice(still), video(trailer_year), image_reveal(still), image_choice(actor_photo), video(trailer_director)
+TOTAL multimedia en 46 retos: 183
