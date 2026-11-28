@@ -23,6 +23,7 @@ class Strings {
     'reminder_off': {'es': 'Desactivado', 'en': 'Off'},
     'reminder_at': {'es': 'Cada día a las {t}', 'en': 'Every day at {t}'},
     'reminder_denied': {'es': 'Sin permiso de notificaciones: actívalo en los ajustes del móvil.', 'en': 'No notification permission: enable it in your phone settings.'},
+    'sfx_setting': {'es': 'Efectos de sonido', 'en': 'Sound effects'},
     'reminder_title': {'es': '¡Hay reto nuevo!', 'en': 'New challenge!'},
     'reminder_body': {'es': 'La claqueta te espera: 10 preguntas de cine y tu racha.', 'en': 'The clapperboard is waiting: 10 movie questions and your streak.'},
     // Mascota y niveles

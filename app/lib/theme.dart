@@ -174,6 +174,13 @@ ThemeData buildTheme() {
     ),
   );
   return base.copyWith(
+    pageTransitionsTheme: const PageTransitionsTheme(builders: {
+      TargetPlatform.android: CurtainTransitionsBuilder(),
+      TargetPlatform.iOS: CurtainTransitionsBuilder(),
+      TargetPlatform.linux: CurtainTransitionsBuilder(),
+      TargetPlatform.macOS: CurtainTransitionsBuilder(),
+      TargetPlatform.windows: CurtainTransitionsBuilder(),
+    }),
     scaffoldBackgroundColor: Colors.transparent,
     canvasColor: AppColors.surface,
     dialogTheme: DialogThemeData(
@@ -283,4 +290,37 @@ ThemeData buildTheme() {
     ),
     progressIndicatorTheme: const ProgressIndicatorThemeData(color: AppColors.accent),
   );
+}
+
+/// Transición «cortinilla»: la pantalla nueva se abre desde el centro como un telón.
+class CurtainTransitionsBuilder extends PageTransitionsBuilder {
+  const CurtainTransitionsBuilder();
+
+  @override
+  Widget buildTransitions<T>(PageRoute<T> route, BuildContext context, Animation<double> animation,
+      Animation<double> secondaryAnimation, Widget child) {
+    final t = CurvedAnimation(parent: animation, curve: Curves.easeOutCubic);
+    return AnimatedBuilder(
+      animation: t,
+      child: child,
+      builder: (context, child) => ClipRect(
+        clipper: _CurtainClipper(t.value),
+        child: Opacity(opacity: (0.4 + t.value * 0.6).clamp(0.0, 1.0), child: child),
+      ),
+    );
+  }
+}
+
+class _CurtainClipper extends CustomClipper<Rect> {
+  final double v;
+  _CurtainClipper(this.v);
+
+  @override
+  Rect getClip(Size size) {
+    final half = size.width / 2 * v;
+    return Rect.fromLTRB(size.width / 2 - half, 0, size.width / 2 + half, size.height);
+  }
+
+  @override
+  bool shouldReclip(covariant _CurtainClipper old) => old.v != v;
 }

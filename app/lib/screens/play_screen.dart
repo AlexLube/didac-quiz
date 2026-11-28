@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import '../app_state.dart';
 import '../models.dart';
 import '../services/api.dart';
+import '../services/sfx.dart';
 import '../strings.dart';
 import '../theme.dart';
 import '../widgets/audio_clip.dart';
@@ -48,6 +49,7 @@ class _PlayScreenState extends State<PlayScreen> {
   @override
   void initState() {
     super.initState();
+    Sfx.instance.clap();
     _next();
   }
 
@@ -118,8 +120,10 @@ class _PlayScreenState extends State<PlayScreen> {
               : (r['partial'] == true ? _Feedback.partial : _Feedback.wrong));
       if (fb == _Feedback.correct) {
         HapticFeedback.lightImpact();
+        Sfx.instance.ok();
       } else {
         HapticFeedback.heavyImpact();
+        Sfx.instance.bad();
       }
       setState(() {
         _lastPoints = asInt(r['points']);
