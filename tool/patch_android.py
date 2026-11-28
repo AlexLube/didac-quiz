@@ -115,4 +115,39 @@ for name in ("build.gradle.kts", "build.gradle"):
     gradle.write_text(g, encoding="utf-8")
     print(f"Ajustado {gradle}")
 
+# El lint de release de algunos plugins (image_picker) se cae con un error interno
+# de la herramienta (NoSuchMethodError en JavaDocParser) y tumba toda la APK.
+for name in ("build.gradle.kts", "build.gradle"):
+    root_gradle = APP / "android" / name
+    if not root_gradle.exists():
+        continue
+    rg = root_gradle.read_text(encoding="utf-8")
+    if "lintVital" in rg:
+        break
+    if name.endswith(".kts"):
+        rg += """
+
+subprojects {
+    tasks.configureEach {
+        if (name.startsWith("lintVital") || name == "lintAnalyzeRelease") {
+            enabled = false
+        }
+    }
+}
+"""
+    else:
+        rg += """
+
+subprojects {
+    tasks.configureEach { task ->
+        if (task.name.startsWith("lintVital") || task.name == "lintAnalyzeRelease") {
+            task.enabled = false
+        }
+    }
+}
+"""
+    root_gradle.write_text(rg, encoding="utf-8")
+    print(f"Lint de release desactivado en {root_gradle}")
+    break
+
 print("AndroidManifest ajustado")
