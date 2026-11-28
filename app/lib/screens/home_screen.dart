@@ -11,6 +11,7 @@ import '../theme.dart';
 import '../widgets/common.dart';
 import '../services/achievements.dart';
 import '../services/levels.dart';
+import '../services/reminders.dart';
 import '../widgets/mascot.dart';
 import '../widgets/marquee.dart';
 import '../widgets/season.dart';
@@ -37,6 +38,7 @@ class _HomeShellState extends State<HomeShell> {
   void initState() {
     super.initState();
     _celebrateNew();
+    Reminders.instance.refresh();
   }
 
   /// Avisa de los logros conseguidos desde la última visita (también los ganados en la web).
