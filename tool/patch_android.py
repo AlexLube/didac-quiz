@@ -23,6 +23,9 @@ ADMOB_APP_ID = os.environ.get("ADMOB_APP_ID") or "ca-app-pub-3940256099942544~33
 manifest = APP / "android/app/src/main/AndroidManifest.xml"
 m = manifest.read_text(encoding="utf-8")
 
+if "android.permission.POST_NOTIFICATIONS" not in m:
+    m = m.replace("<application", '<uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>\n    <application', 1)
+
 if "android.permission.INTERNET" not in m:
     m = m.replace("<application", '<uses-permission android:name="android.permission.INTERNET"/>\n    <application', 1)
 
@@ -56,6 +59,9 @@ PROGUARD = """# DidacCine Quiz: evitar que R8 elimine clases generadas por Room/
 -keep class androidx.room.** { *; }
 -keep class androidx.startup.** { *; }
 -dontwarn androidx.work.**
+-keep class com.dexterous.flutterlocalnotifications.** { *; }
+-keep class com.google.gson.reflect.TypeToken
+-keep class * extends com.google.gson.reflect.TypeToken
 """
 (APP / "android/app/proguard-rules.pro").write_text(PROGUARD, encoding="utf-8")
 
@@ -73,6 +79,14 @@ for name in ("build.gradle.kts", "build.gradle"):
         else:
             rule = "proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'"
         g = re.sub(r"(release\s*\{)", r"\1\n            " + rule, g, count=1)
+    # flutter_local_notifications necesita «desugaring» de las librerías de Java.
+    if "isCoreLibraryDesugaringEnabled" not in g and "coreLibraryDesugaringEnabled" not in g:
+        if name.endswith(".kts"):
+            g = re.sub(r"(compileOptions\s*\{)", r"\1\n        isCoreLibraryDesugaringEnabled = true", g, count=1)
+            g += '\n\ndependencies {\n    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5")\n}\n'
+        else:
+            g = re.sub(r"(compileOptions\s*\{)", r"\1\n        coreLibraryDesugaringEnabled true", g, count=1)
+            g += "\n\ndependencies {\n    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.5'\n}\n"
     # Firma estable: sin ella cada compilación usa una clave distinta y Android
     # rechaza instalar una versión nueva sobre la anterior.
     if "ci-debug.keystore" not in g:
@@ -100,5 +114,40 @@ for name in ("build.gradle.kts", "build.gradle"):
         g = re.sub(r"buildTypes\s*\{", lambda m_: block, g, count=1)
     gradle.write_text(g, encoding="utf-8")
     print(f"Ajustado {gradle}")
+
+# El lint de release de algunos plugins (image_picker) se cae con un error interno
+# de la herramienta (NoSuchMethodError en JavaDocParser) y tumba toda la APK.
+for name in ("build.gradle.kts", "build.gradle"):
+    root_gradle = APP / "android" / name
+    if not root_gradle.exists():
+        continue
+    rg = root_gradle.read_text(encoding="utf-8")
+    if "lintVital" in rg:
+        break
+    if name.endswith(".kts"):
+        rg += """
+
+subprojects {
+    tasks.configureEach {
+        if (name.startsWith("lintVital") || name == "lintAnalyzeRelease") {
+            enabled = false
+        }
+    }
+}
+"""
+    else:
+        rg += """
+
+subprojects {
+    tasks.configureEach { task ->
+        if (task.name.startsWith("lintVital") || task.name == "lintAnalyzeRelease") {
+            task.enabled = false
+        }
+    }
+}
+"""
+    root_gradle.write_text(rg, encoding="utf-8")
+    print(f"Lint de release desactivado en {root_gradle}")
+    break
 
 print("AndroidManifest ajustado")
