@@ -17,6 +17,7 @@ import '../theme.dart';
 import '../widgets/cinema.dart';
 import '../widgets/common.dart';
 import '../widgets/follow_card.dart';
+import '../widgets/mascot.dart';
 import '../widgets/unlock_dialog.dart';
 import 'auth_screens.dart';
 
@@ -105,6 +106,15 @@ class _ResultScreenState extends State<ResultScreen> {
     }
   }
 
+  MascotPose _poseFor(GameSummary g) {
+    final r = g.maxPoints > 0 ? g.totalPoints / g.maxPoints : 0.0;
+    if (r >= 0.9) return MascotPose.medal;
+    if (r >= 0.7) return MascotPose.cheer;
+    if (r >= 0.5) return MascotPose.thumbsUp;
+    if (r >= 0.3) return MascotPose.wink;
+    return MascotPose.sad;
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -124,6 +134,8 @@ class _ResultScreenState extends State<ResultScreen> {
       ListView(
       padding: const EdgeInsets.all(20),
       children: [
+        Center(child: Mascot(pose: _poseFor(g), size: 130)),
+        const SizedBox(height: 8),
         RepaintBoundary(
           key: _ticketKey,
           child: Container(

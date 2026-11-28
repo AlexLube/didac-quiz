@@ -15,6 +15,22 @@ class Strings {
       'es': 'Esta compilación no tiene configurado el servidor (SUPABASE_URL y SUPABASE_ANON_KEY).',
       'en': 'This build has no server configured (SUPABASE_URL and SUPABASE_ANON_KEY).'
     },
+    // Mascota y niveles
+    'mascot_hello': {'es': '¡Hola! ¿Listo para el reto de hoy?', 'en': 'Hi! Ready for today\'s challenge?'},
+    'mascot_continue': {'es': 'Te queda la partida a medias. ¡A por ella!', 'en': 'Your game is half done. Let\'s finish it!'},
+    'mascot_streak': {'es': '¡{n} días seguidos! No rompas la racha.', 'en': '{n} days in a row! Keep the streak alive.'},
+    'mascot_great': {'es': '¡Gran sesión! Eres un crack del cine.', 'en': 'Great session! You\'re a movie buff.'},
+    'mascot_good': {'es': 'Buen reto. Mañana, más.', 'en': 'Nice run. More tomorrow.'},
+    'mascot_tomorrow': {'es': 'Mañana hay otro estreno. ¡Revancha!', 'en': 'Another premiere tomorrow. Rematch!'},
+    'mascot_no_challenge': {'es': 'Hoy no hay función. Vuelve mañana.', 'en': 'No show today. Come back tomorrow.'},
+    'level_spectator': {'es': 'Espectador', 'en': 'Spectator'},
+    'level_ticket': {'es': 'Taquillero', 'en': 'Box office'},
+    'level_projectionist': {'es': 'Proyeccionista', 'en': 'Projectionist'},
+    'level_editor': {'es': 'Montador', 'en': 'Editor'},
+    'level_director': {'es': 'Director', 'en': 'Director'},
+    'level_producer': {'es': 'Productor', 'en': 'Producer'},
+    'level_next': {'es': '{n} puntos para subir', 'en': '{n} points to level up'},
+    'level_max': {'es': 'Nivel máximo', 'en': 'Max level'},
     // Hoy
     'today_challenge': {'es': 'Reto de hoy', 'en': "Today's challenge"},
     'no_challenge': {'es': 'Hoy no hay reto disponible. ¡Vuelve mañana!', 'en': 'No challenge today. Come back tomorrow!'},

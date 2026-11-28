@@ -10,6 +10,8 @@ import '../strings.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
 import '../services/achievements.dart';
+import '../services/levels.dart';
+import '../widgets/mascot.dart';
 import '../widgets/marquee.dart';
 import '../widgets/season.dart';
 import '../widgets/unlock_dialog.dart';
@@ -255,6 +257,8 @@ class _TodayTabState extends State<TodayTab> {
             ],
           ),
           const SizedBox(height: 16),
+          _MascotCard(today: t, streak: profile?.streakCurrent ?? 0),
+          const SizedBox(height: 14),
           _ChallengeCard(today: t, onPlay: t.available ? _play : null),
           const SizedBox(height: 14),
           if (_special != null) ...[
@@ -615,4 +619,69 @@ class _SpecialBanner extends StatelessWidget {
         '12-28' => '🎞️',
         _ => '⭐',
       };
+}
+
+
+/// La claqueta saluda según cómo vaya el día y muestra el nivel del jugador.
+class _MascotCard extends StatelessWidget {
+  final TodayInfo today;
+  final int streak;
+  const _MascotCard({required this.today, required this.streak});
+
+  (MascotPose, String) _mood() {
+    final g = today.game;
+    if (!today.available) return (MascotPose.sleep, tr('mascot_no_challenge'));
+    if (today.status == 'finished' && g != null) {
+      final r = g.maxPoints > 0 ? g.totalPoints / g.maxPoints : 0.0;
+      if (r >= 0.8) return (MascotPose.trophy, tr('mascot_great'));
+      if (r >= 0.5) return (MascotPose.thumbsUp, tr('mascot_good'));
+      return (MascotPose.wink, tr('mascot_tomorrow'));
+    }
+    if (today.status == 'in_progress') return (MascotPose.run, tr('mascot_continue'));
+    if (streak >= 7) return (MascotPose.fire, tr('mascot_streak', {'n': streak}));
+    return (MascotPose.wave, tr('mascot_hello'));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final (pose, text) = _mood();
+    return GlassCard(
+      padding: const EdgeInsets.fromLTRB(12, 12, 14, 12),
+      child: Column(
+        children: [
+          MascotSays(pose: pose, text: text),
+          const SizedBox(height: 10),
+          ListenableBuilder(
+            listenable: Achievements.instance,
+            builder: (context, _) {
+              final lv = PlayerLevel.of(Achievements.instance.progress);
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(children: [
+                    const Icon(Icons.movie_filter_rounded, size: 16, color: AppColors.accent),
+                    const SizedBox(width: 6),
+                    Text(lv.name.toUpperCase(), style: AppFonts.marquee(18, color: AppColors.gold)),
+                    const Spacer(),
+                    Text(lv.isMax ? tr('level_max') : tr('level_next', {'n': lv.remaining}),
+                        style: const TextStyle(fontSize: 11.5, color: AppColors.textMuted)),
+                  ]),
+                  const SizedBox(height: 6),
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(99),
+                    child: LinearProgressIndicator(
+                      value: lv.progress,
+                      minHeight: 7,
+                      backgroundColor: Colors.white.withValues(alpha: 0.08),
+                      valueColor: const AlwaysStoppedAnimation(AppColors.accent),
+                    ),
+                  ),
+                ],
+              );
+            },
+          ),
+        ],
+      ),
+    );
+  }
 }
