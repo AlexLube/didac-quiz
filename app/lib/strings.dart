@@ -15,6 +15,10 @@ class Strings {
       'es': 'Esta compilación no tiene configurado el servidor (SUPABASE_URL y SUPABASE_ANON_KEY).',
       'en': 'This build has no server configured (SUPABASE_URL and SUPABASE_ANON_KEY).'
     },
+    'streak_freeze_hint': {
+      'es': 'Comodín de racha: cubre un día sin jugar. Ganas uno cada 7 días seguidos.',
+      'en': 'Streak freeze: covers one missed day. You earn one every 7 days in a row.'
+    },
     'reminder_setting': {'es': 'Aviso diario', 'en': 'Daily reminder'},
     'reminder_off': {'es': 'Desactivado', 'en': 'Off'},
     'reminder_at': {'es': 'Cada día a las {t}', 'en': 'Every day at {t}'},
