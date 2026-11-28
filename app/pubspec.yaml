@@ -17,6 +17,9 @@ dependencies:
   image_picker: ^1.1.2
   audioplayers: ">=6.0.0 <100.0.0"
   youtube_player_iframe: ^6.0.2
+  flutter_local_notifications: ^19.5.0
+  timezone: ^0.10.1
+  flutter_timezone: ^4.1.1
 
 # shared_preferences_android 2.5.x (17 oct 2026) pasó a JNI y en la APK de
 # release falla al arrancar (NoSuchMethodError en SharedPreferencesApiRegistrar.getAll):

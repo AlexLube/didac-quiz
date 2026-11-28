@@ -19,6 +19,12 @@ class Strings {
       'es': 'Comodín de racha: cubre un día sin jugar. Ganas uno cada 7 días seguidos.',
       'en': 'Streak freeze: covers one missed day. You earn one every 7 days in a row.'
     },
+    'reminder_setting': {'es': 'Aviso diario', 'en': 'Daily reminder'},
+    'reminder_off': {'es': 'Desactivado', 'en': 'Off'},
+    'reminder_at': {'es': 'Cada día a las {t}', 'en': 'Every day at {t}'},
+    'reminder_denied': {'es': 'Sin permiso de notificaciones: actívalo en los ajustes del móvil.', 'en': 'No notification permission: enable it in your phone settings.'},
+    'reminder_title': {'es': '¡Hay reto nuevo!', 'en': 'New challenge!'},
+    'reminder_body': {'es': 'La claqueta te espera: 10 preguntas de cine y tu racha.', 'en': 'The clapperboard is waiting: 10 movie questions and your streak.'},
     // Mascota y niveles
     'mascot_hello': {'es': '¡Hola! ¿Listo para el reto de hoy?', 'en': 'Hi! Ready for today\'s challenge?'},
     'mascot_continue': {'es': 'Te queda la partida a medias. ¡A por ella!', 'en': 'Your game is half done. Let\'s finish it!'},

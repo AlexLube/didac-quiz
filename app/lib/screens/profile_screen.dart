@@ -8,6 +8,7 @@ import '../models.dart';
 import '../services/ads.dart';
 import '../services/achievements.dart';
 import '../services/api.dart';
+import '../services/reminders.dart';
 import '../strings.dart';
 import '../theme.dart';
 import '../widgets/cinema.dart';
@@ -79,6 +80,7 @@ class ProfileScreen extends StatelessWidget {
                         ),
                       ),
                   ],
+                  const _ReminderTile(),
                   Card(
                     child: ListTile(
                       leading: const Icon(Icons.translate_rounded, color: AppColors.amber),
@@ -295,6 +297,66 @@ class _Stat extends StatelessWidget {
           Text(value, style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w900)),
           Text(label, style: const TextStyle(color: AppColors.textMuted)),
         ],
+      ),
+    );
+  }
+}
+
+
+/// Interruptor del aviso diario con selector de hora.
+class _ReminderTile extends StatefulWidget {
+  const _ReminderTile();
+
+  @override
+  State<_ReminderTile> createState() => _ReminderTileState();
+}
+
+class _ReminderTileState extends State<_ReminderTile> {
+  bool _on = false;
+  TimeOfDay _at = const TimeOfDay(hour: 20, minute: 30);
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    final on = await Reminders.instance.isEnabled();
+    final t = await Reminders.instance.time();
+    if (mounted) setState(() {
+      _on = on;
+      _at = t;
+    });
+  }
+
+  Future<void> _toggle(bool value) async {
+    if (!value) {
+      await Reminders.instance.disable();
+      if (mounted) setState(() => _on = false);
+      return;
+    }
+    final picked = await showTimePicker(context: context, initialTime: _at);
+    if (picked == null || !mounted) return;
+    final ok = await Reminders.instance.enable(picked);
+    if (!mounted) return;
+    if (!ok) showSnack(context, tr('reminder_denied'));
+    setState(() {
+      _on = ok;
+      _at = picked;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (!Reminders.instance.supported) return const SizedBox.shrink();
+    return Card(
+      child: SwitchListTile(
+        secondary: const Icon(Icons.notifications_active_rounded, color: AppColors.amber),
+        title: Text(tr('reminder_setting')),
+        subtitle: Text(_on ? tr('reminder_at', {'t': _at.format(context)}) : tr('reminder_off')),
+        value: _on,
+        onChanged: _toggle,
       ),
     );
   }
