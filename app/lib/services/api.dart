@@ -32,7 +32,7 @@ class Api {
     'account_not_permanent', 'no_challenge_today', 'wrong_position', 'not_served',
     'streak_restore_unavailable', 'profile_required', 'challenge_still_open', 'question_not_seen',
     'invalid_league_name', 'league_not_found', 'league_full', 'too_many_leagues', 'not_a_member',
-    'not_league_owner', 'not_admin', 'question_not_found', 'challenge_already_open', 'invalid_guess',
+    'not_league_owner', 'not_admin', 'question_not_found', 'challenge_already_open', 'invalid_guess', 'player_not_found', 'duel_self', 'too_many_duels',
   ];
 
   Future<dynamic> _rpc(String fn, [Map<String, dynamic>? params]) async {
@@ -63,6 +63,13 @@ class Api {
     final r = await _rpc('mystery_search', {'p_q': q});
     return (r as List? ?? const []).map((e) => e.toString()).toList();
   }
+
+  Future<void> createDuel(String alias) async => _rpc('create_duel', {'p_alias': alias});
+
+  Future<void> declineDuel(int id) async => _rpc('decline_duel', {'p_id': id});
+
+  Future<List<Map<String, dynamic>>> myDuels() async =>
+      ((await _rpc('my_duels')) as List? ?? const []).map((e) => asMap(e)).toList();
 
   Future<Map<String, dynamic>> grantAdJoker() async => asMap(await _rpc('grant_ad_joker'));
 
