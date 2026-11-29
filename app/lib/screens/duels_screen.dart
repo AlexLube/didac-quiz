@@ -7,6 +7,7 @@ import '../strings.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
 import '../widgets/marquee.dart';
+import '../widgets/mascot.dart';
 
 /// Duelos directos: se retan dos jugadores sobre el reto de hoy.
 class DuelsScreen extends StatefulWidget {
@@ -99,6 +100,8 @@ class _DuelsScreenState extends State<DuelsScreen> {
         child: ListView(
           padding: const EdgeInsets.all(16),
           children: [
+            MascotSays(pose: MascotPose.doorman, text: tr('duel_intro')),
+            const SizedBox(height: 14),
             TextField(
               controller: _ctl,
               enabled: !_busy,
@@ -124,7 +127,11 @@ class _DuelsScreenState extends State<DuelsScreen> {
             else if (_duels!.isEmpty)
               Padding(
                   padding: const EdgeInsets.all(16),
-                  child: Text(tr('duel_empty'), textAlign: TextAlign.center, style: const TextStyle(color: AppColors.textMuted)))
+                  child: Column(children: [
+                    const Mascot(pose: MascotPose.peek, size: 110),
+                    const SizedBox(height: 8),
+                    Text(tr('duel_empty'), textAlign: TextAlign.center, style: const TextStyle(color: AppColors.textMuted)),
+                  ]))
             else
               for (final d in _duels!)
                 GlassCard(

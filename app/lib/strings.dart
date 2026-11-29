@@ -53,6 +53,8 @@ class Strings {
     'err_duel_self': {'es': 'No puedes retarte a ti mismo.', 'en': "You can't challenge yourself."},
     'err_too_many_duels': {'es': 'Hoy ya has lanzado 5 duelos.', 'en': "You've sent 5 duels today."},
     'character_new': {'es': '¡Nuevo personaje!', 'en': 'New character!'},
+    'poster_footer': {'es': 'EL QUIZ DIARIO DE CINE · GRATIS', 'en': 'THE DAILY CINEMA QUIZ · FREE'},
+    'duel_intro': {'es': 'Reta a un amigo: mismas preguntas, gana quien más puntos saque.', 'en': 'Challenge a friend: same questions, most points wins.'},
     'avatar_use': {'es': 'Usar como avatar', 'en': 'Use as avatar'},
     'avatar_remove': {'es': 'Quitar avatar', 'en': 'Remove avatar'},
     'collection_title': {'es': 'Colección de personajes', 'en': 'Character collection'},

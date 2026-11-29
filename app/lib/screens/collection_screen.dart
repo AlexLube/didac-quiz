@@ -6,6 +6,7 @@ import '../services/collection.dart';
 import '../strings.dart';
 import '../theme.dart';
 import '../widgets/marquee.dart';
+import '../widgets/mascot.dart';
 
 /// Colección de personajes: se desbloquean jugando partidas.
 class CollectionScreen extends StatelessWidget {
@@ -24,6 +25,8 @@ class CollectionScreen extends StatelessWidget {
         child: ListView(
           padding: const EdgeInsets.all(16),
           children: [
+            const Center(child: Mascot(pose: MascotPose.ticket, size: 110)),
+            const SizedBox(height: 6),
             Text(tr('collection_count', {'n': '$got', 'm': '${cineCharacters.length}'}),
                 style: AppFonts.marquee(26, color: AppColors.accent)),
             const SizedBox(height: 4),

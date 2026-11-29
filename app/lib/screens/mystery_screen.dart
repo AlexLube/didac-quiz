@@ -108,7 +108,7 @@ class _MysteryScreenState extends State<MysteryScreen> {
     final s = _s;
     if (s == null) return const Center(child: CircularProgressIndicator());
     if (s['available'] != true) {
-      return Center(child: Padding(padding: const EdgeInsets.all(24), child: Text(tr('mystery_none'), textAlign: TextAlign.center)));
+      return Center(child: Padding(padding: const EdgeInsets.all(24), child: Column(mainAxisSize: MainAxisSize.min, children: [const Mascot(pose: MascotPose.peek, size: 120), const SizedBox(height: 10), Text(tr('mystery_none'), textAlign: TextAlign.center)])));
     }
     final clues = (s['clues'] as List).cast<dynamic>();
     final total = asInt(s['clues_total']);
@@ -119,7 +119,7 @@ class _MysteryScreenState extends State<MysteryScreen> {
       padding: const EdgeInsets.all(16),
       children: [
         MascotSays(
-          pose: finished ? (solved ? MascotPose.trophy : MascotPose.sad) : MascotPose.detective,
+          pose: finished ? (solved ? MascotPose.trophy : MascotPose.sad) : MascotPose.torch,
           text: finished
               ? (solved ? tr('mystery_won', {'n': '${guesses.length}'}) : tr('mystery_lost'))
               : tr('mystery_intro'),
