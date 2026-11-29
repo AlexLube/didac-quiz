@@ -18,6 +18,7 @@ import '../widgets/season.dart';
 import '../widgets/unlock_dialog.dart';
 import 'achievements_screen.dart';
 import 'auth_screens.dart';
+import 'collection_screen.dart';
 import 'duels_screen.dart';
 import 'mystery_screen.dart';
 import 'play_screen.dart';
@@ -309,6 +310,18 @@ class _TodayTabState extends State<TodayTab> {
                 const Icon(Icons.chevron_right_rounded, color: AppColors.textMuted),
               ]),
             ),
+          const SizedBox(height: 10),
+          GlassCard(
+            onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const CollectionScreen())),
+            child: Row(children: [
+              const Icon(Icons.collections_rounded, color: AppColors.accent),
+              const SizedBox(width: 12),
+              Expanded(
+                  child: Text(tr('collection_card'),
+                      style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14))),
+              const Icon(Icons.chevron_right_rounded, color: AppColors.textMuted),
+            ]),
+          ),
           const SizedBox(height: 10),
           GlassCard(
             onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const DuelsScreen())),

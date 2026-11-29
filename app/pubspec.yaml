@@ -39,6 +39,7 @@ flutter:
     - assets/world_map.png
     - assets/mascot/
     - assets/sfx/
+    - assets/characters/
   fonts:
     - family: Bebas
       fonts:
