@@ -173,6 +173,45 @@ def cmd_report(args) -> None:
     print(f"TOTAL multimedia en {len(rows)} retos: {total}")
 
 
+def cmd_probe(args) -> None:
+    """Qué material multimedia hay de una película concreta (TMDB, Deezer, Commons)."""
+    import requests
+    from . import tmdb
+    from .wikidata import Film
+    auth = tmdb._auth()
+    if not auth:
+        print("Falta TMDB_TOKEN"); return
+    headers, base = auth
+    found = tmdb._get(f"{tmdb.API}/search/movie", headers, {**base, "query": args.title, "language": "en-US"})
+    res = (found or {}).get("results") or []
+    if not res:
+        print("TMDB: sin resultados"); return
+    top = res[0]
+    year = int((top.get("release_date") or "0")[:4] or 0)
+    print(f"TMDB: {top['title']} ({year}) id={top['id']} popularidad={top.get('popularity')}")
+    data = tmdb._get(f"{tmdb.API}/movie/{top['id']}", headers,
+                     {**base, "append_to_response": "images,videos,credits",
+                      "include_image_language": "null,es,en", "include_video_language": "es,en"})
+    m = tmdb.parse_movie(data)
+    imgs = data.get("images") or {}
+    print(f"  Fotogramas sin texto: {len(m['backdrops'])} usables (total backdrops {len(imgs.get('backdrops') or [])})")
+    for b in m["backdrops"]:
+        print(f"    {tmdb.IMG}w780{b}")
+    print(f"  Tráileres oficiales: {len(m['videos'])} {[v['key'] for v in m['videos']]}")
+    print(f"  Reparto con foto: {len(m['cast'])}")
+    for c in m["cast"]:
+        print(f"    {c['name']}: {tmdb.IMG}w342{c['profile']}")
+    film = Film(qid="", title_es=data.get("title") or "", title_en=data.get("original_title") or top["title"],
+                year=year, popularity=0)
+    sound = tmdb.fetch_soundtrack(film)
+    print(f"  Banda sonora (Deezer): {sound or 'no encontrada'}")
+    r = requests.get("https://commons.wikimedia.org/w/api.php", timeout=20,
+                     headers=tmdb.UA, params={"action": "query", "list": "search", "srnamespace": 6,
+                                              "srsearch": f"{top['title']} film still", "format": "json", "srlimit": 10})
+    hits = [h["title"] for h in r.json().get("query", {}).get("search", [])]
+    print(f"  Commons (fotogramas libres): {len(hits)} {hits[:5]}")
+
+
 def cmd_monthly(args) -> None:
     """Rutina automática: si quedan pocos días de retos, genera el siguiente mes y lo anota
     en out/mensual.md (el flujo de trabajo lo publica como aviso en GitHub)."""
@@ -221,6 +260,9 @@ def main(argv=None) -> None:
     sp.add_argument("--past", type=int, default=15)
     sp.add_argument("--future", type=int, default=30)
     sp.set_defaults(fn=cmd_report)
+    sp = sub.add_parser("probe")
+    sp.add_argument("title")
+    sp.set_defaults(fn=cmd_probe)
     sp = sub.add_parser("check")
     sp.add_argument("--min-days", type=int, default=45)
     sp.set_defaults(fn=cmd_check)
