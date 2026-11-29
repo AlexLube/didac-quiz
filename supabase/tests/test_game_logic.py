@@ -709,3 +709,33 @@ def test_streak_freeze(db):
     # Sin comodín, saltarse otro día sí la rompe
     prof = p.call("select get_my_profile()", today=days[9])
     assert prof["streak_current"] == 8
+
+
+def test_mystery_film(db):
+    """Película misteriosa: pistas que se abren con cada fallo y acierto sin tildes."""
+    clues = [{"es": f"Pista {i}", "en": f"Clue {i}"} for i in range(5)]
+    opts = [{"es": t, "en": t} for t in ("Amélie", "Alien", "Blade Runner", "Casablanca")]
+    q = db.execute(
+        """insert into questions (external_id, format, difficulty, topic, prompt, options, answer, extra)
+           values ('mys1','clues',2,'clues_prog',%s,%s,%s,%s) returning id""",
+        (json.dumps({"es": "x", "en": "x"}), json.dumps(opts), json.dumps(0), json.dumps({"clues": clues}))).fetchone()[0]
+    db.execute("update questions set active = false where topic = 'clues_prog' and id <> %s", (q,))
+    day = "2027-02-01"
+    p = Player(db)
+    p.register("misteriosa", today=day)
+    st = p.call("select mystery_today()", today=day)
+    assert st["available"] and len(st["clues"]) == 1 and st["answer"] is None and not st["finished"]
+    assert p.call("select mystery_search('ALI')", today=day) == ["Alien"]
+    st = p.call("select mystery_guess('Alien')", today=day)
+    assert len(st["clues"]) == 2 and not st["solved"] and st["guesses"] == ["Alien"]
+    st = p.call("select mystery_guess('  amelie ')", today=day)
+    assert st["solved"] and st["finished"] and st["stars"] == 4
+    assert st["answer"]["es"] == "Amélie" and len(st["clues"]) == 5
+    again = p.call("select mystery_guess('Alien')", today=day)
+    assert again["guesses"] == ["Alien", "amelie"] and again["solved"]
+    # Otro jugador: fallar todo agota los intentos
+    p2 = Player(db)
+    p2.register("fallona", today=day)
+    for _ in range(5):
+        st = p2.call("select mystery_guess('Alien')", today=day)
+    assert st["finished"] and not st["solved"] and st["answer"]["es"] == "Amélie"

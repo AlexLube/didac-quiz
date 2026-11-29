@@ -18,6 +18,7 @@ import '../widgets/season.dart';
 import '../widgets/unlock_dialog.dart';
 import 'achievements_screen.dart';
 import 'auth_screens.dart';
+import 'mystery_screen.dart';
 import 'play_screen.dart';
 import 'profile_screen.dart';
 import 'rankings_screen.dart';
@@ -307,6 +308,18 @@ class _TodayTabState extends State<TodayTab> {
                 const Icon(Icons.chevron_right_rounded, color: AppColors.textMuted),
               ]),
             ),
+          const SizedBox(height: 10),
+          GlassCard(
+            onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const MysteryScreen())),
+            child: Row(children: [
+              const Icon(Icons.movie_filter_rounded, color: AppColors.accent),
+              const SizedBox(width: 12),
+              Expanded(
+                  child: Text(tr('mystery_card'),
+                      style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14))),
+              const Icon(Icons.chevron_right_rounded, color: AppColors.textMuted),
+            ]),
+          ),
           const SizedBox(height: 10),
           GlassCard(
             onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const SolutionsScreen())),
