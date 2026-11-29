@@ -752,3 +752,36 @@ def test_ad_joker(db):
     assert got[-1]["jokers_left"] == base + 3 and got[-1]["bonus_used"] == 3
     # La semana siguiente se reinicia
     assert p.call("select grant_ad_joker()", today="2027-03-08")["jokers_left"] == base + 1
+
+
+def test_duels(db):
+    """Duelo directo: el resultado del rival se oculta hasta que ambos terminan."""
+    day = "2027-04-01"
+    make_challenge(db, day, make_questions(db, start=8000))
+    a, b = Player(db), Player(db)
+    a.register("retadora", today=day)
+    b.register("retada", today=day)
+    with pytest.raises(Exception, match="player_not_found"):
+        a.call("select create_duel('nadie')", today=day)
+    with pytest.raises(Exception, match="duel_self"):
+        a.call("select create_duel('retadora')", today=day)
+    a.call("select create_duel('RETADA')", today=day)
+    a.call("select create_duel('retada')", today=day)  # idempotente
+    assert len(a.call("select my_duels()", today=day)) == 1
+    inc = b.call("select my_duels()", today=day)[0]
+    assert inc["incoming"] and inc["rival"] == "retadora" and inc["result"] == "pending"
+    a.play(day, PERFECT)
+    mid = a.call("select my_duels()", today=day)[0]
+    assert mid["my_done"] and not mid["rival_done"] and mid["rival_points"] is None
+    b.play(day, [0] * 10)
+    fin_a = a.call("select my_duels()", today=day)[0]
+    fin_b = b.call("select my_duels()", today=day)[0]
+    assert fin_a["result"] == "won" and fin_b["result"] == "lost"
+    assert fin_a["my_points"] == fin_b["rival_points"] > fin_a["rival_points"]
+    # Rechazar lo oculta al retado
+    c = Player(db)
+    c.register("rechazona", today=day)
+    a.call("select create_duel('rechazona')", today=day)
+    did = [d for d in c.call("select my_duels()", today=day)][0]["id"]
+    c.call("select decline_duel(%s)", (did,), today=day)
+    assert c.call("select my_duels()", today=day) == []
