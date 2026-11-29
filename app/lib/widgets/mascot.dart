@@ -29,6 +29,11 @@ enum MascotPose {
   glasses3d, // 23
   fire, // 24
   medal, // 25
+  torch, // 26 linterna de proyector
+  joy, // 27 salto de alegría con confeti
+  ticket, // 28 con una entrada
+  doorman, // 29 portero de sala
+  peek, // 30 asomándose
 }
 
 /// La claqueta mascota, con un balanceo suave para que tenga vida.
