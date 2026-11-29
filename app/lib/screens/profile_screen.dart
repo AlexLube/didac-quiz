@@ -9,6 +9,7 @@ import '../services/ads.dart';
 import '../services/achievements.dart';
 import '../services/api.dart';
 import '../services/reminders.dart';
+import '../services/sfx.dart';
 import '../strings.dart';
 import '../theme.dart';
 import '../widgets/cinema.dart';
@@ -81,6 +82,7 @@ class ProfileScreen extends StatelessWidget {
                       ),
                   ],
                   const _ReminderTile(),
+                  const _SoundTile(),
                   Card(
                     child: ListTile(
                       leading: const Icon(Icons.translate_rounded, color: AppColors.amber),
@@ -357,6 +359,41 @@ class _ReminderTileState extends State<_ReminderTile> {
         subtitle: Text(_on ? tr('reminder_at', {'t': _at.format(context)}) : tr('reminder_off')),
         value: _on,
         onChanged: _toggle,
+      ),
+    );
+  }
+}
+
+
+/// Interruptor de los efectos de sonido.
+class _SoundTile extends StatefulWidget {
+  const _SoundTile();
+
+  @override
+  State<_SoundTile> createState() => _SoundTileState();
+}
+
+class _SoundTileState extends State<_SoundTile> {
+  @override
+  void initState() {
+    super.initState();
+    Sfx.instance.load().then((_) {
+      if (mounted) setState(() {});
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      child: SwitchListTile(
+        secondary: const Icon(Icons.volume_up_rounded, color: AppColors.amber),
+        title: Text(tr('sfx_setting')),
+        value: Sfx.instance.enabled,
+        onChanged: (v) async {
+          await Sfx.instance.setEnabled(v);
+          if (v) Sfx.instance.ok();
+          if (mounted) setState(() {});
+        },
       ),
     );
   }
