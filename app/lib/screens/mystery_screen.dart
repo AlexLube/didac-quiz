@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../app_state.dart';
 import '../models.dart';
@@ -173,6 +174,15 @@ class _MysteryScreenState extends State<MysteryScreen> {
             Padding(
               padding: const EdgeInsets.only(top: 10),
               child: Text(Strings.pick(s['explanation']), style: const TextStyle(color: AppColors.textMuted, height: 1.4)),
+            ),
+          if (s['guide'] != null && asMap(s['guide'])['url'] != null)
+            Padding(
+              padding: const EdgeInsets.only(top: 12),
+              child: OutlinedButton.icon(
+                onPressed: () => launchUrl(Uri.parse('${asMap(s['guide'])['url']}'), mode: LaunchMode.externalApplication),
+                icon: const Icon(Icons.school_rounded, size: 18),
+                label: Text(tr('guide_button')),
+              ),
             ),
           const SizedBox(height: 16),
           FilledButton.icon(
