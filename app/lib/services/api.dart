@@ -112,6 +112,9 @@ class Api {
   Future<void> removeLeagueMember(int id, String alias) =>
       _rpc('remove_league_member', {'p_league': id, 'p_alias': alias});
 
+  Future<Map<String, dynamic>> leagueClassReport(int id) async =>
+      asMap(await _rpc('league_class_report', {'p_league': id}));
+
   Future<Leaderboard> leagueLeaderboard(int id, String period) async => Leaderboard.fromJson(
       asMap(await _rpc('league_leaderboard', {'p_league': id, 'p_period': period})));
 

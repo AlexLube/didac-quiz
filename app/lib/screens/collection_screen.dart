@@ -70,7 +70,7 @@ class _Tile extends StatelessWidget {
     final img = Image.asset(c.asset, fit: BoxFit.contain, filterQuality: FilterQuality.medium);
     return GlassCard(
       padding: const EdgeInsets.all(8),
-      borderColor: open ? AppColors.accent.withValues(alpha: 0.45) : null,
+      borderColor: open ? genreColor(c.genre).withValues(alpha: 0.7) : null,
       onTap: () => showDialog<void>(
         context: context,
         builder: (ctx) => Dialog(

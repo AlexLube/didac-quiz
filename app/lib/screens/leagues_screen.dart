@@ -8,6 +8,7 @@ import '../services/api.dart';
 import '../strings.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
+import 'class_report_screen.dart';
 import 'rankings_screen.dart';
 
 /// Lista de mis ligas privadas, con botones para crear o unirse.
@@ -302,6 +303,16 @@ class _LeagueScreenState extends State<LeagueScreen> {
                 ),
               ),
             ),
+            if (l.isOwner)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+                child: OutlinedButton.icon(
+                  onPressed: () => Navigator.of(context).push(MaterialPageRoute(
+                      builder: (_) => ClassReportScreen(leagueId: l.id, name: l.name))),
+                  icon: const Icon(Icons.school_rounded, size: 18),
+                  label: Text(tr('class_view')),
+                ),
+              ),
             SingleChildScrollView(
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.symmetric(horizontal: 16),

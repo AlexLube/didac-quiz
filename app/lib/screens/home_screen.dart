@@ -773,7 +773,7 @@ class _AvatarBadge extends StatelessWidget {
           decoration: BoxDecoration(
             shape: BoxShape.circle,
             color: AppColors.surfaceHigh,
-            border: Border.all(color: AppColors.accent.withValues(alpha: 0.6), width: 1.5),
+            border: Border.all(color: genreColor(c.genre), width: 2.5),
           ),
           child: ClipOval(child: Image.asset(c.asset, fit: BoxFit.cover, alignment: Alignment.topCenter)),
         );

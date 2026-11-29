@@ -665,7 +665,7 @@ def test_social_medals_give_no_points(db):
 
 def test_solutions_link_didacine_guide(db):
     day = "2027-02-10"
-    qids = make_questions(db, start=9000)
+    qids = make_questions(db, start=9500)
     db.execute("update questions set entity_ids = '{Q_KLAUS}' where id = %s", (qids[0],))
     db.execute("update questions set entity_ids = '{Q_OTRA}' where id = %s", (qids[1],))
     db.execute("insert into film_titles (qid, title, norm, year) values ('Q_KLAUS', 'Klaus', 'klaus', 2019), ('Q_OTRA', 'Klaus', 'klaus', 1950)")
@@ -785,3 +785,26 @@ def test_duels(db):
     did = [d for d in c.call("select my_duels()", today=day)][0]["id"]
     c.call("select decline_duel(%s)", (did,), today=day)
     assert c.call("select my_duels()", today=day) == []
+
+
+def test_class_report(db):
+    """El creador de la liga ve quién ha jugado y el acierto; otros no."""
+    day = "2027-05-03"
+    make_challenge(db, day, make_questions(db, start=13000))
+    teacher, a, b = Player(db), Player(db), Player(db)
+    teacher.register("profesora_3b", today=day)
+    a.register("alumna_3b", today=day)
+    b.register("alumno_3b", today=day)
+    lg = teacher.call("select create_league('Clase 3B')", today=day)
+    code = lg["invite_code"]
+    a.call("select join_league(%s)", (code,), today=day)
+    b.call("select join_league(%s)", (code,), today=day)
+    a.play(day, PERFECT)
+    rep = teacher.call("select league_class_report(%s)", (lg["id"],), today=day)
+    assert rep["total"] == 3 and rep["played_today"] == 1
+    me = {m["alias"]: m for m in rep["members"]}
+    assert me["alumna_3b"]["played_today"] and me["alumna_3b"]["days_week"] == 1 and me["alumna_3b"]["accuracy"] == 100
+    assert not me["alumno_3b"]["played_today"] and me["alumno_3b"]["days_week"] == 0 and me["alumno_3b"]["accuracy"] is None
+    assert rep["avg_accuracy"] == 100
+    with pytest.raises(Exception, match="not_league_owner"):
+        a.call("select league_class_report(%s)", (lg["id"],), today=day)
