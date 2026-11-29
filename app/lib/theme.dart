@@ -95,6 +95,9 @@ class _CinemaBackgroundState extends State<CinemaBackground> with SingleTickerPr
               ),
             ),
           ),
+          const Positioned.fill(
+            child: IgnorePointer(child: RepaintBoundary(child: CustomPaint(painter: _GrainPainter()))),
+          ),
           Center(
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 520),
@@ -323,4 +326,24 @@ class _CurtainClipper extends CustomClipper<Rect> {
 
   @override
   bool shouldReclip(covariant _CurtainClipper old) => old.v != v;
+}
+
+/// Grano de película: puntitos fijos casi invisibles que dan textura de cartel antiguo.
+class _GrainPainter extends CustomPainter {
+  const _GrainPainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final rnd = math.Random(7);
+    final light = Paint()..color = Colors.white.withValues(alpha: 0.035);
+    final dark = Paint()..color = Colors.black.withValues(alpha: 0.12);
+    final n = (size.width * size.height / 900).clamp(200, 1400).toInt();
+    for (var i = 0; i < n; i++) {
+      canvas.drawCircle(Offset(rnd.nextDouble() * size.width, rnd.nextDouble() * size.height),
+          rnd.nextDouble() * 0.9 + 0.3, i.isEven ? light : dark);
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _GrainPainter old) => false;
 }
