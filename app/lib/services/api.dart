@@ -32,7 +32,7 @@ class Api {
     'account_not_permanent', 'no_challenge_today', 'wrong_position', 'not_served',
     'streak_restore_unavailable', 'profile_required', 'challenge_still_open', 'question_not_seen',
     'invalid_league_name', 'league_not_found', 'league_full', 'too_many_leagues', 'not_a_member',
-    'not_league_owner', 'not_admin', 'question_not_found', 'challenge_already_open',
+    'not_league_owner', 'not_admin', 'question_not_found', 'challenge_already_open', 'invalid_guess',
   ];
 
   Future<dynamic> _rpc(String fn, [Map<String, dynamic>? params]) async {
@@ -53,6 +53,16 @@ class Api {
 
   Future<Map<String, dynamic>> submitAnswer(int position, Object? answer) async =>
       asMap(await _rpc('submit_answer', {'p_position': position, 'p_answer': answer}));
+
+  Future<Map<String, dynamic>> mysteryToday() async => asMap(await _rpc('mystery_today'));
+
+  Future<Map<String, dynamic>> mysteryGuess(String title) async =>
+      asMap(await _rpc('mystery_guess', {'p_title': title}));
+
+  Future<List<String>> mysterySearch(String q) async {
+    final r = await _rpc('mystery_search', {'p_q': q});
+    return (r as List? ?? const []).map((e) => e.toString()).toList();
+  }
 
   Future<Map<String, dynamic>> useJoker(int position) async =>
       asMap(await _rpc('use_joker', {'p_position': position}));
