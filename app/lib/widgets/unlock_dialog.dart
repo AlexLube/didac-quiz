@@ -3,6 +3,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../data/characters.dart';
 import '../services/achievements.dart';
 import '../strings.dart';
 import '../theme.dart';
@@ -94,6 +95,43 @@ class _UnlockCard extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+
+/// Celebra los personajes recién desbloqueados.
+Future<void> showCharactersUnlocked(BuildContext context, List<CineCharacter> list) async {
+  for (final c in list) {
+    if (!context.mounted) return;
+    HapticFeedback.heavyImpact();
+    await showGeneralDialog<void>(
+      context: context,
+      barrierDismissible: true,
+      barrierLabel: tr('close'),
+      barrierColor: Colors.black.withValues(alpha: 0.88),
+      transitionDuration: const Duration(milliseconds: 420),
+      transitionBuilder: (context, anim, _, child) => ScaleTransition(
+        scale: CurvedAnimation(parent: anim, curve: Curves.easeOutBack),
+        child: FadeTransition(opacity: anim, child: child),
+      ),
+      pageBuilder: (ctx, _, __) => Center(
+        child: Material(
+          color: Colors.transparent,
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Column(mainAxisSize: MainAxisSize.min, children: [
+              Text(tr('character_new').toUpperCase(), style: AppFonts.marquee(22, color: AppColors.gold, spacing: 3)),
+              const SizedBox(height: 12),
+              SizedBox(height: 340, child: Image.asset(c.asset, fit: BoxFit.contain)),
+              const SizedBox(height: 12),
+              Text(Strings.lang == 'en' ? c.en : c.es, style: AppFonts.marquee(32, color: AppColors.accent)),
+              const SizedBox(height: 18),
+              FilledButton(onPressed: () => Navigator.pop(ctx), child: Text(tr('close'))),
+            ]),
+          ),
+        ),
+      ),
     );
   }
 }

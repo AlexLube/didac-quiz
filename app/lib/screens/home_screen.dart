@@ -9,7 +9,9 @@ import '../share_text.dart';
 import '../strings.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
+import '../data/characters.dart';
 import '../services/achievements.dart';
+import '../services/collection.dart';
 import '../services/levels.dart';
 import '../services/reminders.dart';
 import '../widgets/mascot.dart';
@@ -26,6 +28,12 @@ import 'profile_screen.dart';
 import 'rankings_screen.dart';
 import 'result_screen.dart';
 import 'solutions_screen.dart';
+
+/// Celebra los personajes desbloqueados desde la última vez.
+Future<void> celebrateCharacters(BuildContext context) async {
+  final chars = await Collection.instance.takeNew();
+  if (context.mounted && chars.isNotEmpty) await showCharactersUnlocked(context, chars);
+}
 
 class HomeShell extends StatefulWidget {
   const HomeShell({super.key});
@@ -48,6 +56,11 @@ class _HomeShellState extends State<HomeShell> {
   Future<void> _celebrateNew() async {
     final fresh = await Achievements.instance.takeNew();
     if (mounted && fresh.isNotEmpty) await showAchievementsUnlocked(context, fresh);
+    await _celebrateCharacters();
+  }
+
+  Future<void> _celebrateCharacters() async {
+    if (mounted) await celebrateCharacters(context);
   }
 
   @override
@@ -227,6 +240,8 @@ class _TodayTabState extends State<TodayTab> {
       ));
     }
     _load();
+    await Achievements.instance.load();
+    if (mounted) await celebrateCharacters(context);
   }
 
   @override
@@ -259,6 +274,8 @@ class _TodayTabState extends State<TodayTab> {
               ),
               const Spacer(),
               if (profile != null) _StreakChip(profile.streakCurrent, freezes: profile.streakFreezes),
+              const SizedBox(width: 10),
+              const _AvatarBadge(),
             ],
           ),
           const SizedBox(height: 16),
@@ -734,6 +751,33 @@ class _MascotCard extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+
+/// Avatar elegido de la colección, junto a la racha.
+class _AvatarBadge extends StatelessWidget {
+  const _AvatarBadge();
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<CineCharacter?>(
+      future: Collection.instance.avatar(),
+      builder: (context, snap) {
+        final c = snap.data;
+        if (c == null) return const SizedBox.shrink();
+        return Container(
+          width: 46,
+          height: 46,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: AppColors.surfaceHigh,
+            border: Border.all(color: AppColors.accent.withValues(alpha: 0.6), width: 1.5),
+          ),
+          child: ClipOval(child: Image.asset(c.asset, fit: BoxFit.cover, alignment: Alignment.topCenter)),
+        );
+      },
     );
   }
 }
