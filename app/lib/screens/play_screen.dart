@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 
 import '../app_state.dart';
 import '../models.dart';
+import '../services/ads.dart';
 import '../services/api.dart';
 import '../services/sfx.dart';
 import '../strings.dart';
@@ -152,6 +153,21 @@ class _PlayScreenState extends State<PlayScreen> {
     }
   }
 
+  Future<void> _adJoker() async {
+    final earned = await Ads.showRewarded();
+    if (!mounted) return;
+    if (!earned) {
+      showSnack(context, tr('ad_not_available'));
+      return;
+    }
+    try {
+      final r = await _api.grantAdJoker();
+      if (mounted) setState(() => _jokersLeft = asInt(r['jokers_left'], _jokersLeft));
+    } on ApiError catch (e) {
+      if (mounted) showSnack(context, e.message);
+    }
+  }
+
   Future<void> _useJoker() async {
     final q = _q;
     if (q == null || _busy) return;
@@ -283,13 +299,20 @@ class _PlayScreenState extends State<PlayScreen> {
                 ],
                 const Spacer(),
                 if (q.jokerAllowed)
-                  TextButton.icon(
-                    onPressed: _jokersLeft > 0 && _removed.isEmpty && _feedback == _Feedback.none
-                        ? _useJoker
-                        : null,
-                    icon: const Icon(Icons.contrast_rounded, size: 18),
-                    label: Text('${tr('joker')} ($_jokersLeft)'),
-                  ),
+                  if (_jokersLeft > 0 || !Ads.available)
+                    TextButton.icon(
+                      onPressed: _jokersLeft > 0 && _removed.isEmpty && _feedback == _Feedback.none
+                          ? _useJoker
+                          : null,
+                      icon: const Icon(Icons.contrast_rounded, size: 18),
+                      label: Text('${tr('joker')} ($_jokersLeft)'),
+                    )
+                  else
+                    TextButton.icon(
+                      onPressed: _feedback == _Feedback.none && !_busy ? _adJoker : null,
+                      icon: const Icon(Icons.smart_display_rounded, size: 18),
+                      label: Text(tr('joker_ad')),
+                    ),
               ],
             ),
             const SizedBox(height: 14),

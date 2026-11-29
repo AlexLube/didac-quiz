@@ -739,3 +739,16 @@ def test_mystery_film(db):
     for _ in range(5):
         st = p2.call("select mystery_guess('Alien')", today=day)
     assert st["finished"] and not st["solved"] and st["answer"]["es"] == "Amélie"
+
+
+def test_ad_joker(db):
+    """Cada anuncio da un comodín extra, con tope de 3 por semana."""
+    p = Player(db)
+    day = "2027-03-01"
+    p.register("anunciante", today=day)
+    base = db.execute("select _cfg_int('jokers_per_week')").fetchone()[0]
+    got = [p.call("select grant_ad_joker()", today=day) for _ in range(5)]
+    assert got[0]["jokers_left"] == base + 1
+    assert got[-1]["jokers_left"] == base + 3 and got[-1]["bonus_used"] == 3
+    # La semana siguiente se reinicia
+    assert p.call("select grant_ad_joker()", today="2027-03-08")["jokers_left"] == base + 1

@@ -5,10 +5,13 @@ import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 import '../config.dart';
 
-/// Publicidad con Google AdMob. Nunca se muestra un anuncio en mitad del reto.
+/// Publicidad con Google AdMob. Nunca se muestra un anuncio en mitad del reto salvo el que el jugador pide (comodín con anuncio).
 class Ads {
   static bool _ready = false;
   static bool _minor = false;
+
+  /// ¿Se pueden pedir anuncios en este dispositivo?
+  static bool get available => _ready;
 
   static Future<void> init({required bool minor}) async {
     if (!Config.adsSupported) return;
