@@ -64,6 +64,8 @@ class Api {
     return (r as List? ?? const []).map((e) => e.toString()).toList();
   }
 
+  Future<Map<String, dynamic>> grantAdJoker() async => asMap(await _rpc('grant_ad_joker'));
+
   Future<Map<String, dynamic>> useJoker(int position) async =>
       asMap(await _rpc('use_joker', {'p_position': position}));
 

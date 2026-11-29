@@ -103,6 +103,7 @@ class Strings {
     'hard': {'es': 'Difícil', 'en': 'Hard'},
     'pts': {'es': 'pts', 'en': 'pts'},
     'pt': {'es': 'pt', 'en': 'pt'},
+    'joker_ad': {'es': '50/50 con anuncio', 'en': '50/50 with an ad'},
     'joker': {'es': '50/50', 'en': '50/50'},
     'listen': {'es': 'Escucha con atención…', 'en': 'Listen carefully…'},
     'audio_error': {'es': 'No se pudo cargar el audio', 'en': 'Audio could not be loaded'},
