@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../data/characters.dart';
 import '../services/achievements.dart';
+import '../services/collection.dart';
 import '../strings.dart';
 import '../theme.dart';
 import '../widgets/marquee.dart';
@@ -77,6 +78,16 @@ class _Tile extends StatelessWidget {
               const SizedBox(height: 12),
               Text(open ? (Strings.lang == 'en' ? c.en : c.es) : '???',
                   textAlign: TextAlign.center, style: AppFonts.marquee(24, color: AppColors.accent)),
+              if (open) ...[
+                const SizedBox(height: 14),
+                FilledButton(
+                  onPressed: () async {
+                    await Collection.instance.setAvatar(c);
+                    if (ctx.mounted) Navigator.pop(ctx);
+                  },
+                  child: Text(tr('avatar_use')),
+                ),
+              ],
               if (!open)
                 Padding(
                   padding: const EdgeInsets.only(top: 6),
