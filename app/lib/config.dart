@@ -43,7 +43,12 @@ class Config {
 
   static bool get isConfigured => supabaseUrl.isNotEmpty && supabaseAnonKey.isNotEmpty;
 
+  /// Interruptor general de la publicidad. Desactivado por defecto: se activa con la
+  /// variable ENABLE_ADS=true del repositorio cuando AdMob y lo fiscal estén listos.
+  static const adsEnabled = bool.fromEnvironment('ENABLE_ADS', defaultValue: false);
+
   static bool get adsSupported =>
+      adsEnabled &&
       !kIsWeb &&
       (defaultTargetPlatform == TargetPlatform.android ||
           defaultTargetPlatform == TargetPlatform.iOS);

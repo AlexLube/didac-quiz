@@ -70,6 +70,7 @@ Variables en **Settings → Secrets and variables → Actions → Variables**:
 
 | Variable | Para qué |
 | --- | --- |
+| `ENABLE_ADS` | Interruptor de la publicidad (variable del repositorio). Por defecto `false`: la app no carga AdMob ni pide consentimiento. Poner `true` solo con tus IDs reales |
 | `ADMOB_APP_ID`, `ADMOB_BANNER_ID`, `ADMOB_INTERSTITIAL_ID`, `ADMOB_REWARDED_ID` | Tus identificadores reales de AdMob. Sin ellos se usan los **de prueba** de Google |
 | `ENABLE_GOOGLE_LOGIN`, `ENABLE_APPLE_LOGIN` | `true` cuando hayas configurado esos proveedores en Supabase |
 
