@@ -1,9 +1,17 @@
+import 'dart:ui' show Color;
+
 /// Los 53 personajes coleccionables, agrupados por género de cine.
 /// Se desbloquean por orden jugando partidas: el primero a las 2 y uno más cada 3.
 class CineGenre {
   final String key, es, en;
-  const CineGenre(this.key, this.es, this.en);
+  final int colorValue;
+  const CineGenre(this.key, this.es, this.en, this.colorValue);
+  Color get color => Color(colorValue);
 }
+
+/// Color de marco de un género (por defecto, dorado).
+Color genreColor(String key) =>
+    cineGenres.where((g) => g.key == key).firstOrNull?.color ?? const Color(0xFFF2C14E);
 
 class CineCharacter {
   final String genre, id, es, en;
@@ -16,16 +24,16 @@ class CineCharacter {
 }
 
 const cineGenres = <CineGenre>[
-  CineGenre('80s', 'Años 80', 'The 80s'),
-  CineGenre('rodaje', 'Entre bastidores', 'Behind the scenes'),
-  CineGenre('fantasia', 'Fantasía', 'Fantasy'),
-  CineGenre('terror', 'Terror clásico', 'Classic horror'),
-  CineGenre('negro', 'Cine negro', 'Film noir'),
-  CineGenre('scifi', 'Ciencia ficción', 'Sci-fi'),
-  CineGenre('aventura', 'Aventuras', 'Adventure'),
-  CineGenre('musical', 'Musical y escena', 'Musical & stage'),
-  CineGenre('mudo', 'Cine mudo', 'Silent cinema'),
-  CineGenre('western', 'Western', 'Western'),
+  CineGenre('80s', 'Años 80', 'The 80s', 0xFFFF5CA8),
+  CineGenre('rodaje', 'Entre bastidores', 'Behind the scenes', 0xFFF2C14E),
+  CineGenre('fantasia', 'Fantasía', 'Fantasy', 0xFF7B5CFF),
+  CineGenre('terror', 'Terror clásico', 'Classic horror', 0xFF9B2D5E),
+  CineGenre('negro', 'Cine negro', 'Film noir', 0xFFB8B8C4),
+  CineGenre('scifi', 'Ciencia ficción', 'Sci-fi', 0xFF2DD4D4),
+  CineGenre('aventura', 'Aventuras', 'Adventure', 0xFF2DB87A),
+  CineGenre('musical', 'Musical y escena', 'Musical & stage', 0xFFE8963C),
+  CineGenre('mudo', 'Cine mudo', 'Silent cinema', 0xFFD8CBB0),
+  CineGenre('western', 'Western', 'Western', 0xFFC8702E),
 ];
 
 const cineCharacters = <CineCharacter>[
