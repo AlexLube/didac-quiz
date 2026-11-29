@@ -14,6 +14,7 @@ import '../services/achievements.dart';
 import '../services/collection.dart';
 import '../services/levels.dart';
 import '../services/reminders.dart';
+import '../widgets/logo.dart';
 import '../widgets/mascot.dart';
 import '../widgets/marquee.dart';
 import '../widgets/season.dart';
@@ -68,10 +69,14 @@ class _HomeShellState extends State<HomeShell> {
     final pages = [
       TodayTab(
         onOpenRankings: () => setState(() => _tab = 1),
-        onOpenAchievements: () => setState(() => _tab = 2),
+        onOpenAchievements: () => Navigator.of(context).push(MaterialPageRoute(
+          builder: (_) => Scaffold(
+            appBar: AppBar(backgroundColor: Colors.transparent, elevation: 0),
+            body: const AchievementsScreen(),
+          ),
+        )),
       ),
       const RankingsScreen(),
-      const AchievementsScreen(),
       const ProfileScreen(),
     ];
     return Scaffold(
@@ -83,7 +88,6 @@ class _HomeShellState extends State<HomeShell> {
         items: [
           (Icons.local_movies_rounded, tr('tab_today')),
           (Icons.leaderboard_rounded, tr('tab_rankings')),
-          (Icons.military_tech_rounded, tr('tab_achievements')),
           (Icons.person_rounded, tr('tab_profile')),
         ],
       ),
@@ -260,19 +264,8 @@ class _TodayTabState extends State<TodayTab> {
         children: [
           Row(
             children: [
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  GoldText('DIDACCINE', style: AppFonts.marquee(40, spacing: 3)),
-                  Transform.translate(
-                    offset: const Offset(0, -4),
-                    child: Text('QUIZ  ·  ${tr('tagline').toUpperCase()}',
-                        style: const TextStyle(
-                            fontSize: 10.5, letterSpacing: 2.2, fontWeight: FontWeight.w700, color: AppColors.textMuted)),
-                  ),
-                ],
-              ),
-              const Spacer(),
+              const Flexible(child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: DidacLogo())),
+              const SizedBox(width: 10),
               if (profile != null) _StreakChip(profile.streakCurrent, freezes: profile.streakFreezes),
               const SizedBox(width: 10),
               const _AvatarBadge(),
@@ -328,54 +321,108 @@ class _TodayTabState extends State<TodayTab> {
               ]),
             ),
           const SizedBox(height: 10),
-          GlassCard(
-            onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const CollectionScreen())),
-            child: Row(children: [
-              const Icon(Icons.collections_rounded, color: AppColors.accent),
-              const SizedBox(width: 12),
-              Expanded(
-                  child: Text(tr('collection_card'),
-                      style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14))),
-              const Icon(Icons.chevron_right_rounded, color: AppColors.textMuted),
-            ]),
-          ),
-          const SizedBox(height: 10),
-          GlassCard(
-            onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const DuelsScreen())),
-            child: Row(children: [
-              const Icon(Icons.sports_mma_rounded, color: AppColors.accent),
-              const SizedBox(width: 12),
-              Expanded(
-                  child: Text(tr('duels_card'),
-                      style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14))),
-              const Icon(Icons.chevron_right_rounded, color: AppColors.textMuted),
-            ]),
-          ),
-          const SizedBox(height: 10),
-          GlassCard(
-            onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const MysteryScreen())),
-            child: Row(children: [
-              const Icon(Icons.movie_filter_rounded, color: AppColors.accent),
-              const SizedBox(width: 12),
-              Expanded(
-                  child: Text(tr('mystery_card'),
-                      style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14))),
-              const Icon(Icons.chevron_right_rounded, color: AppColors.textMuted),
-            ]),
-          ),
-          const SizedBox(height: 10),
-          GlassCard(
-            onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const SolutionsScreen())),
-            child: Row(children: [
-              const Icon(Icons.lightbulb_rounded, color: AppColors.accent),
-              const SizedBox(width: 12),
-              Expanded(
-                  child: Text(tr('yesterday_solutions'),
-                      style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14))),
-              const Icon(Icons.chevron_right_rounded, color: AppColors.textMuted),
-            ]),
+          const SizedBox(height: 8),
+          SectionTitle(tr('billboard')),
+          GridView.count(
+            crossAxisCount: 2,
+            crossAxisSpacing: 12,
+            mainAxisSpacing: 12,
+            childAspectRatio: 0.98,
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            padding: EdgeInsets.zero,
+            children: [
+              _ModeTile(
+                title: tr('tile_mystery'),
+                subtitle: tr('tile_mystery_sub'),
+                pose: MascotPose.torch,
+                colors: const [Color(0xFF6A3590), Color(0xFF2B1238)],
+                onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const MysteryScreen())),
+              ),
+              _ModeTile(
+                title: tr('tile_duels'),
+                subtitle: tr('tile_duels_sub'),
+                pose: MascotPose.doorman,
+                colors: const [Color(0xFFA8432A), Color(0xFF3B170D)],
+                onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const DuelsScreen())),
+              ),
+              _ModeTile(
+                title: tr('tile_collection'),
+                subtitle: tr('tile_collection_sub',
+                    {'n': Collection.unlocked().length, 't': cineCharacters.length}),
+                pose: MascotPose.ticket,
+                colors: const [Color(0xFF1F6B5C), Color(0xFF0C2B26)],
+                onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const CollectionScreen())),
+              ),
+              _ModeTile(
+                title: tr('tile_solutions'),
+                subtitle: tr('tile_solutions_sub'),
+                pose: MascotPose.reading,
+                colors: const [Color(0xFF8A6A22), Color(0xFF33260D)],
+                onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const SolutionsScreen())),
+              ),
+            ],
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// Mini-cartel de un modo de juego en la cartelera de la pantalla Hoy.
+class _ModeTile extends StatelessWidget {
+  final String title, subtitle;
+  final MascotPose pose;
+  final List<Color> colors;
+  final VoidCallback onTap;
+  const _ModeTile(
+      {required this.title, required this.subtitle, required this.pose, required this.colors, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    return Pressable(
+      onTap: onTap,
+      child: Semantics(
+        button: true,
+        label: '$title. $subtitle',
+        child: Container(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(20),
+            gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: colors),
+            border: Border.all(color: AppColors.text.withValues(alpha: 0.35), width: 1.4),
+            boxShadow: [BoxShadow(color: colors.first.withValues(alpha: 0.35), blurRadius: 14, offset: const Offset(0, 6))],
+          ),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(19),
+            child: Stack(
+              children: [
+                Positioned(
+                  right: -6,
+                  top: 4,
+                  child: ExcludeSemantics(child: Mascot(pose: pose, size: 96, animate: false)),
+                ),
+                Positioned(
+                  left: 14,
+                  right: 12,
+                  bottom: 12,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(title.toUpperCase(),
+                          maxLines: 2,
+                          style: AppFonts.marquee(24, spacing: 1)),
+                      const SizedBox(height: 4),
+                      Text(subtitle,
+                          maxLines: 2,
+                          style: TextStyle(fontSize: 11.5, height: 1.2, color: AppColors.text.withValues(alpha: 0.8))),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }
