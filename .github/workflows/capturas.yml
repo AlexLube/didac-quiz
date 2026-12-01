@@ -1,5 +1,7 @@
 name: Capturas de la ficha
 on:
+  push:
+    branches: [capturas-play]
   workflow_dispatch:
     inputs:
       site:
@@ -18,7 +20,7 @@ jobs:
           mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm i playwright@1.49.1 >/dev/null
           npx playwright install --with-deps chromium >/dev/null
       - run: |
-          cp tool/shots/shots.mjs /tmp/pw/ && cd /tmp/pw && SITE='${{ inputs.site }}' OUT="$GITHUB_WORKSPACE/out" node shots.mjs
+          cp tool/shots/shots.mjs /tmp/pw/ && cd /tmp/pw && SITE='${{ inputs.site || 'https://alexlube.github.io/didac-quiz/' }}' OUT="$GITHUB_WORKSPACE/out" node shots.mjs
       - run: |
           cd out && git init -q && git checkout -q -b capturas-resultado && git add -A
           git -c user.name=ci -c user.email=ci@x commit -qm capturas
