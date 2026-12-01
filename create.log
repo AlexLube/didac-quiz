@@ -1,0 +1,9 @@
+
+  $ flutter run
+
+Your application code is in ./lib/main.dart.
+
+Ajustado android/app/build.gradle.kts
+Iconos de la app copiados
+Lint de release desactivado en android/build.gradle.kts
+AndroidManifest ajustado
