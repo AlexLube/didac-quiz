@@ -1,0 +1,15 @@
+180,360 360x720 Back Pregunta 2 de 10 0 pts Reportar pregunta Fácil · 1 pt ¿Cuál de estas dos películas dura más? «The Bourne Identity» (2002) «La dama y el vagabundo II» (2001)
+180,360 360x720 Back Pregunta 2 de 10 0 pts Reportar pregunta Fácil · 1 pt ¿Cuál de estas dos películas dura más? «The Bourne Identity» (2002) «La dama y el vagabundo II» (2001)
+180,360 360x720 Back Pregunta 2 de 10 0 pts Reportar pregunta Fácil · 1 pt ¿Cuál de estas dos películas dura más? «The Bourne Identity» (2002) «La dama y el vagabundo II» (2001)
+180,360 360x720 Back Pregunta 2 de 10 0 pts Reportar pregunta Fácil · 1 pt ¿Cuál de estas dos películas dura más? «The Bourne Identity» (2002) «La dama y el vagabundo II» (2001)
+180,28 360x56 Back Pregunta 2 de 10 0 pts Reportar pregunta
+28,28 40x40 Back
+288,28 31x19 0 pts
+340,28 40x40 Reportar pregunta
+180,388 360x664 Fácil · 1 pt ¿Cuál de estas dos películas dura más? «The Bourne Identity» (2002) «La dama y el vagabundo II» (2001)
+180,388 360x664 Fácil · 1 pt ¿Cuál de estas dos películas dura más? «The Bourne Identity» (2002) «La dama y el vagabundo II» (2001)
+180,131 320x30 Fácil · 1 pt
+180,187 320x54 ¿Cuál de estas dos películas dura más?
+180,380 320x292 VS
+180,293 320x118 «The Bourne Identity» (2002)
+180,467 320x118 «La dama y el vagabundo II» (2001)

@@ -1,0 +1,19 @@
+180,360 360x720 Back Pregunta 8 de 10 3 pts Reportar pregunta 50/50 (3) 🎵 Escucha la banda sonora. ¿De qué película es? A «Jackie Brown» B «La misión» C «Gattaca» D «Inocencia interrumpida»
+180,360 360x720 Back Pregunta 8 de 10 3 pts Reportar pregunta 50/50 (3) 🎵 Escucha la banda sonora. ¿De qué película es? A «Jackie Brown» B «La misión» C «Gattaca» D «Inocencia interrumpida»
+180,360 360x720 Back Pregunta 8 de 10 3 pts Reportar pregunta 50/50 (3) 🎵 Escucha la banda sonora. ¿De qué película es? A «Jackie Brown» B «La misión» C «Gattaca» D «Inocencia interrumpida»
+180,360 360x720 Back Pregunta 8 de 10 3 pts Reportar pregunta 50/50 (3) 🎵 Escucha la banda sonora. ¿De qué película es? A «Jackie Brown» B «La misión» C «Gattaca» D «Inocencia interrumpida»
+180,28 360x56 Back Pregunta 8 de 10 3 pts Reportar pregunta
+28,28 40x40 Back
+289,28 30x19 3 pts
+340,28 40x40 Reportar pregunta
+180,388 360x664 50/50 (3) 🎵 Escucha la banda sonora. ¿De qué película es? A «Jackie Brown» B «La misión» C «Gattaca» D «Inocencia interrumpida»
+180,388 360x664 50/50 (3) 🎵 Escucha la banda sonora. ¿De qué película es? A «Jackie Brown» B «La misión» C «Gattaca» D «Inocencia interrumpida»
+180,132 320x32 Media · 2 pts
+284,132 112x32 50/50 (3)
+180,223 320x122 Escucha con atención… Banda sonora: Michael Nyman · Deezer
+180,312 320x55 🎵 Escucha la banda sonora. ¿De qué película es?
+180,517 320x316 A «Jackie Brown» B «La misión» C «Gattaca» D «Inocencia interrumpida»
+180,393 316x64 A «Jackie Brown»
+180,472 316x64 B «La misión»
+180,551 316x64 C «Gattaca»
+180,630 316x64 D «Inocencia interrumpida»

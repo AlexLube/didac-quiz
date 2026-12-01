@@ -1,0 +1,19 @@
+180,360 360x720 Back Question 8 of 10 3 pts Report question 50/50 (3) 🎵 Listen to the soundtrack. Which film is it from? A “Jackie Brown” B “The Mission” C “Gattaca” D “Girl, Interrupted”
+180,360 360x720 Back Question 8 of 10 3 pts Report question 50/50 (3) 🎵 Listen to the soundtrack. Which film is it from? A “Jackie Brown” B “The Mission” C “Gattaca” D “Girl, Interrupted”
+180,360 360x720 Back Question 8 of 10 3 pts Report question 50/50 (3) 🎵 Listen to the soundtrack. Which film is it from? A “Jackie Brown” B “The Mission” C “Gattaca” D “Girl, Interrupted”
+180,360 360x720 Back Question 8 of 10 3 pts Report question 50/50 (3) 🎵 Listen to the soundtrack. Which film is it from? A “Jackie Brown” B “The Mission” C “Gattaca” D “Girl, Interrupted”
+180,28 360x56 Back Question 8 of 10 3 pts Report question
+28,28 40x40 Back
+289,28 30x19 3 pts
+340,28 40x40 Report question
+180,388 360x664 50/50 (3) 🎵 Listen to the soundtrack. Which film is it from? A “Jackie Brown” B “The Mission” C “Gattaca” D “Girl, Interrupted”
+180,388 360x664 50/50 (3) 🎵 Listen to the soundtrack. Which film is it from? A “Jackie Brown” B “The Mission” C “Gattaca” D “Girl, Interrupted”
+180,132 320x32 Medium · 2 pts
+284,132 112x32 50/50 (3)
+180,219 320x114 Listen carefully… Banda sonora: Michael Nyman · Deezer
+180,303 320x54 🎵 Listen to the soundtrack. Which film is it from?
+180,508 320x316 A “Jackie Brown” B “The Mission” C “Gattaca” D “Girl, Interrupted”
+180,384 316x64 A “Jackie Brown”
+180,463 316x64 B “The Mission”
+180,542 316x64 C “Gattaca”
+180,621 316x64 D “Girl, Interrupted”

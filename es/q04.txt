@@ -1,0 +1,18 @@
+180,360 360x720 Back Pregunta 4 de 10 1 pts Reportar pregunta 50/50 (3) ¿En qué década se estrenó «Resident Evil: Afterlife»? A Años 70 (1970) B Años 80 (1980) C Años 10 (2010) D Años 20 (2020)
+180,360 360x720 Back Pregunta 4 de 10 1 pts Reportar pregunta 50/50 (3) ¿En qué década se estrenó «Resident Evil: Afterlife»? A Años 70 (1970) B Años 80 (1980) C Años 10 (2010) D Años 20 (2020)
+180,360 360x720 Back Pregunta 4 de 10 1 pts Reportar pregunta 50/50 (3) ¿En qué década se estrenó «Resident Evil: Afterlife»? A Años 70 (1970) B Años 80 (1980) C Años 10 (2010) D Años 20 (2020)
+180,360 360x720 Back Pregunta 4 de 10 1 pts Reportar pregunta 50/50 (3) ¿En qué década se estrenó «Resident Evil: Afterlife»? A Años 70 (1970) B Años 80 (1980) C Años 10 (2010) D Años 20 (2020)
+180,28 360x56 Back Pregunta 4 de 10 1 pts Reportar pregunta
+28,28 40x40 Back
+290,28 27x19 1 pts
+340,28 40x40 Reportar pregunta
+180,388 360x664 50/50 (3) ¿En qué década se estrenó «Resident Evil: Afterlife»? A Años 70 (1970) B Años 80 (1980) C Años 10 (2010) D Años 20 (2020)
+180,388 360x664 50/50 (3) ¿En qué década se estrenó «Resident Evil: Afterlife»? A Años 70 (1970) B Años 80 (1980) C Años 10 (2010) D Años 20 (2020)
+180,132 320x32 Fácil · 1 pt
+284,132 112x32 50/50 (3)
+180,189 320x54 ¿En qué década se estrenó «Resident Evil: Afterlife»?
+180,394 320x316 A Años 70 (1970) B Años 80 (1980) C Años 10 (2010) D Años 20 (2020)
+180,270 316x64 A Años 70 (1970)
+180,349 316x64 B Años 80 (1980)
+180,428 316x64 C Años 10 (2010)
+180,507 316x64 D Años 20 (2020)

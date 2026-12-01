@@ -1,0 +1,18 @@
+180,360 360x720 Back Question 4 of 10 1 pts Report question 50/50 (3) In which decade was “Resident Evil: Afterlife” released? A 1970s B 1980s C 2010s D 2020s
+180,360 360x720 Back Question 4 of 10 1 pts Report question 50/50 (3) In which decade was “Resident Evil: Afterlife” released? A 1970s B 1980s C 2010s D 2020s
+180,360 360x720 Back Question 4 of 10 1 pts Report question 50/50 (3) In which decade was “Resident Evil: Afterlife” released? A 1970s B 1980s C 2010s D 2020s
+180,360 360x720 Back Question 4 of 10 1 pts Report question 50/50 (3) In which decade was “Resident Evil: Afterlife” released? A 1970s B 1980s C 2010s D 2020s
+180,28 360x56 Back Question 4 of 10 1 pts Report question
+28,28 40x40 Back
+290,28 27x19 1 pts
+340,28 40x40 Report question
+180,388 360x664 50/50 (3) In which decade was “Resident Evil: Afterlife” released? A 1970s B 1980s C 2010s D 2020s
+180,388 360x664 50/50 (3) In which decade was “Resident Evil: Afterlife” released? A 1970s B 1980s C 2010s D 2020s
+180,132 320x32 Easy · 1 pt
+284,132 112x32 50/50 (3)
+180,189 320x54 In which decade was “Resident Evil: Afterlife” released?
+180,394 320x316 A 1970s B 1980s C 2010s D 2020s
+180,270 316x64 A 1970s
+180,349 316x64 B 1980s
+180,428 316x64 C 2010s
+180,507 316x64 D 2020s
