@@ -36,7 +36,7 @@ await p.mouse.wheel(0, -3000); await p.waitForTimeout(800);
 const play = (await sem()).filter(e => /JUGAR|PLAY/.test(e.l) && e.w < 340)[0];
 if (play) await p.mouse.click(play.x, play.y); else await p.mouse.click(180, 330);
 await p.waitForTimeout(2500);
-for (let n = 1; n <= 10; n++) {
+for (let n = 1; n <= 13; n++) {
   const all = await sem();
   const t = all.map(e => e.l).join(' | ');
   log(`q${n}: ${t.slice(0, 220)}`);
@@ -49,14 +49,15 @@ for (let n = 1; n <= 10; n++) {
 }
 await p.waitForTimeout(2000);
 await shot('05b-final');
-await goHome();
-await shot('06-vuelta');
+await p.goto(URL, { waitUntil: 'load' }); await p.waitForTimeout(7000);
+await p.evaluate(() => document.querySelector('flt-semantics-placeholder')?.click()); await p.waitForTimeout(1500);
+await shot('06-hoy-tras-jugar');
 if (await clickAny('^(Rankings)$')) await shot('07-ranking');
-if (await clickAny('^(Perfil|Profile)$')) await shot('08-perfil');
+if (await clickAny('^(Perfil|Profile)$')) { await shot('08-perfil'); await p.mouse.move(180, 400); await p.mouse.wheel(0, 600); await shot('08b-perfil'); }
 await clickAny('^(Hoy|Today)$');
-await p.mouse.move(180, 400); await p.mouse.wheel(0, 700); await p.waitForTimeout(800); await shot('09-modos');
-for (const [re, name] of [['Colección|Collection', '09-coleccion'], ['Película misteriosa|Mystery film', '10-misteriosa'], ['Duelos|Duels', '11-duelos']]) {
-  if (await clickAny(re, 150)) { await shot(name); await goHome(); await p.mouse.move(180, 400); await p.mouse.wheel(0, 450); await p.waitForTimeout(800); }
+await p.mouse.move(180, 400); await p.mouse.wheel(0, 900); await shot('09-modos');
+for (const [re, name] of [['Colección|Collection', '10-coleccion'], ['Película misteriosa|Mystery film', '11-misteriosa'], ['Duelos|Duels', '12-duelos'], ['Soluciones|Answers|Yesterday', '13-soluciones']]) {
+  if (await clickAny(re, 100)) { await shot(name); await clickAny('^(Back|Atrás)$'); await p.mouse.move(180, 400); await p.mouse.wheel(0, 900); await p.waitForTimeout(800); }
   else log('NO ' + re);
 }
 await b.close();
