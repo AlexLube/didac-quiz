@@ -99,6 +99,12 @@ for name in ("build.gradle.kts", "build.gradle"):
             keyAlias = "androiddebugkey"
             keyPassword = "android"
         }
+        create("release") {
+            storeFile = file("release.jks")
+            storePassword = System.getenv("RELEASE_STORE_PASSWORD")
+            keyAlias = System.getenv("RELEASE_KEY_ALIAS")
+            keyPassword = System.getenv("RELEASE_STORE_PASSWORD")
+        }
     }
     buildTypes {"""
         else:
@@ -109,11 +115,39 @@ for name in ("build.gradle.kts", "build.gradle"):
             keyAlias 'androiddebugkey'
             keyPassword 'android'
         }
+        release {
+            storeFile file('release.jks')
+            storePassword System.getenv("RELEASE_STORE_PASSWORD")
+            keyAlias System.getenv("RELEASE_KEY_ALIAS")
+            keyPassword System.getenv("RELEASE_STORE_PASSWORD")
+        }
     }
     buildTypes {"""
         g = re.sub(r"buildTypes\s*\{", lambda m_: block, g, count=1)
+    # La versión release se firma con la clave de lanzamiento solo cuando la compilación
+    # recibe RELEASE_STORE_PASSWORD (paquete para Google Play); si no, con la de depuración.
+    if "RELEASE_STORE_PASSWORD\") != null" not in g:
+        if name.endswith(".kts"):
+            g = g.replace('signingConfig = signingConfigs.getByName("debug")',
+                          'signingConfig = if (System.getenv("RELEASE_STORE_PASSWORD") != null) '
+                          'signingConfigs.getByName("release") else signingConfigs.getByName("debug")')
+        else:
+            g = g.replace("signingConfig signingConfigs.debug",
+                          'signingConfig System.getenv("RELEASE_STORE_PASSWORD") != null ? '
+                          "signingConfigs.release : signingConfigs.debug")
     gradle.write_text(g, encoding="utf-8")
     print(f"Ajustado {gradle}")
+
+# Icono de la app (claqueta dorada), en lugar del icono por defecto de Flutter.
+ICONS = ROOT / "tool/icons"
+RES = APP / "android/app/src/main/res"
+if ICONS.exists():
+    for src in ICONS.rglob("*"):
+        if src.is_file():
+            dst = RES / src.relative_to(ICONS)
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(src, dst)
+    print("Iconos de la app copiados")
 
 # El lint de release de algunos plugins (image_picker) se cae con un error interno
 # de la herramienta (NoSuchMethodError en JavaDocParser) y tumba toda la APK.

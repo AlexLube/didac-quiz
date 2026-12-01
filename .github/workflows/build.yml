@@ -25,6 +25,7 @@ jobs:
       PGPORT: "5432"
       PGUSER: postgres
       PGPASSWORD: postgres
+      HAS_RELEASE_KEY: ${{ secrets.RELEASE_KEYSTORE_B64 != '' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -102,6 +103,38 @@ jobs:
             ${{ vars.ADMOB_INTERSTITIAL_ID && format('--dart-define=ADMOB_INTERSTITIAL_ID={0}', vars.ADMOB_INTERSTITIAL_ID) || '' }} \
             ${{ vars.ADMOB_REWARDED_ID && format('--dart-define=ADMOB_REWARDED_ID={0}', vars.ADMOB_REWARDED_ID) || '' }} \
             2>&1 | tail -40 | tee ../ci-logs/apk.log
+
+      - name: Compilar paquete para Google Play (AAB firmado)
+        id: aab
+        if: env.HAS_RELEASE_KEY == 'true'
+        continue-on-error: true
+        working-directory: app
+        env:
+          RELEASE_KEYSTORE_B64: ${{ secrets.RELEASE_KEYSTORE_B64 }}
+          RELEASE_STORE_PASSWORD: ${{ secrets.RELEASE_STORE_PASSWORD }}
+          RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+        run: |
+          set -o pipefail
+          echo "$RELEASE_KEYSTORE_B64" | base64 -d > android/app/release.jks
+          flutter build appbundle --release --build-number=${{ github.run_number }} \
+            --dart-define=SUPABASE_URL=${{ secrets.SUPABASE_URL }} \
+            --dart-define=SUPABASE_ANON_KEY=${{ secrets.SUPABASE_ANON_KEY }} \
+            --dart-define=ENABLE_GOOGLE_LOGIN=${{ vars.ENABLE_GOOGLE_LOGIN || 'false' }} \
+            --dart-define=ENABLE_APPLE_LOGIN=${{ vars.ENABLE_APPLE_LOGIN || 'false' }} \
+            --dart-define=ENABLE_EMAIL_LOGIN=${{ vars.ENABLE_EMAIL_LOGIN || 'false' }} \
+            --dart-define=ENABLE_ADS=${{ vars.ENABLE_ADS || 'false' }} \
+            ${{ vars.ADMOB_BANNER_ID && format('--dart-define=ADMOB_BANNER_ID={0}', vars.ADMOB_BANNER_ID) || '' }} \
+            ${{ vars.ADMOB_INTERSTITIAL_ID && format('--dart-define=ADMOB_INTERSTITIAL_ID={0}', vars.ADMOB_INTERSTITIAL_ID) || '' }} \
+            ${{ vars.ADMOB_REWARDED_ID && format('--dart-define=ADMOB_REWARDED_ID={0}', vars.ADMOB_REWARDED_ID) || '' }} \
+            2>&1 | tail -40 | tee ../ci-logs/aab.log
+          rm -f android/app/release.jks
+
+      - name: Subir paquete AAB
+        if: steps.aab.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: didac-quiz-aab
+          path: app/build/app/outputs/bundle/release/app-release.aab
 
       - name: Compilar Web
         id: web
