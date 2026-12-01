@@ -96,6 +96,9 @@ class _CinemaBackgroundState extends State<CinemaBackground> with SingleTickerPr
             ),
           ),
           const Positioned.fill(
+            child: IgnorePointer(child: RepaintBoundary(child: CustomPaint(painter: _DecorPainter()))),
+          ),
+          const Positioned.fill(
             child: IgnorePointer(child: RepaintBoundary(child: CustomPaint(painter: _GrainPainter()))),
           ),
           Center(
@@ -329,6 +332,79 @@ class _CurtainClipper extends CustomClipper<Rect> {
 }
 
 /// Grano de película: puntitos fijos casi invisibles que dan textura de cartel antiguo.
+/// Decorado fijo de sala: telón rojo en las esquinas superiores, cintas de película
+/// con perforaciones a los lados y un halo dorado tras la cabecera. Todo muy tenue.
+class _DecorPainter extends CustomPainter {
+  const _DecorPainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final w = size.width, h = size.height;
+    final col = math.min(w, 520.0);
+    final left = (w - col) / 2, right = left + col;
+
+    // Halo dorado tras la cabecera
+    canvas.drawRect(
+      Rect.fromLTWH(left, 0, col, h * 0.35),
+      Paint()
+        ..shader = RadialGradient(
+          center: const Alignment(0, -1.1),
+          radius: 0.9,
+          colors: [AppColors.accent.withValues(alpha: 0.13), Colors.transparent],
+        ).createShader(Rect.fromLTWH(left, 0, col, h * 0.35)),
+    );
+
+    // Telón: dos pliegues en cada esquina superior
+    void drape(bool isLeft) {
+      final dir = isLeft ? 1.0 : -1.0;
+      final x0 = isLeft ? left : right;
+      for (var i = 0; i < 3; i++) {
+        final width = 46.0 - i * 12;
+        final len = 150.0 + i * 38;
+        final path = Path()
+          ..moveTo(x0 + dir * i * 15, 0)
+          ..lineTo(x0 + dir * (i * 15 + width), 0)
+          ..quadraticBezierTo(x0 + dir * (i * 15 + width * 0.2), len * 0.55, x0 + dir * (i * 15 + width * 0.55), len)
+          ..quadraticBezierTo(x0 + dir * (i * 15 - width * 0.1), len * 0.6, x0 + dir * i * 15, 0)
+          ..close();
+        canvas.drawPath(
+          path,
+          Paint()
+            ..shader = LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [AppColors.curtain.withValues(alpha: 0.34 - i * 0.07), Colors.transparent],
+            ).createShader(Rect.fromLTWH(x0 - 60, 0, 120, len)),
+        );
+      }
+    }
+
+    drape(true);
+    drape(false);
+
+    // Cintas de película a los lados, con perforaciones
+    void strip(double x) {
+      canvas.drawRect(
+        Rect.fromLTWH(x, 0, 12, h),
+        Paint()..color = Colors.black.withValues(alpha: 0.22),
+      );
+      final hole = Paint()..color = AppColors.accent.withValues(alpha: 0.10);
+      for (var y = 14.0; y < h; y += 26) {
+        canvas.drawRRect(
+          RRect.fromRectAndRadius(Rect.fromLTWH(x + 3, y, 6, 10), const Radius.circular(2)),
+          hole,
+        );
+      }
+    }
+
+    strip(left);
+    strip(right - 12);
+  }
+
+  @override
+  bool shouldRepaint(covariant _DecorPainter old) => false;
+}
+
 class _GrainPainter extends CustomPainter {
   const _GrainPainter();
 
