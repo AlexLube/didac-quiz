@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'app_state.dart';
 import 'config.dart';
+import 'widgets/brand_intro.dart';
 import 'screens/auth_screens.dart';
 import 'screens/home_screen.dart';
 import 'strings.dart';
@@ -24,7 +25,7 @@ class DidacQuizApp extends StatelessWidget {
         debugShowCheckedModeBanner: false,
         theme: buildTheme(),
         builder: (context, child) => CinemaBackground(child: child ?? const SizedBox.shrink()),
-        home: const StartGate(),
+        home: const BrandIntro(next: StartGate()),
       ),
     );
   }

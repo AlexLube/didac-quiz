@@ -38,6 +38,7 @@ flutter:
   assets:
     - assets/world_map.png
     - assets/mascot/
+    - assets/brand/
     - assets/sfx/
     - assets/characters/
   fonts:
