@@ -5,7 +5,7 @@ const LANG = process.env.LANG_CODE || 'es';
 const out = `${process.env.OUT || 'shots'}/${LANG}`;
 fs.mkdirSync(out, { recursive: true });
 const b = await chromium.launch();
-const ctx = await b.newContext({ viewport: { width: 360, height: 640 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true, locale: LANG === 'es' ? 'es-ES' : 'en-US' });
+const ctx = await b.newContext({ viewport: { width: 360, height: 720 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true, locale: LANG === 'es' ? 'es-ES' : 'en-US' });
 const p = await ctx.newPage();
 const sem = () => p.evaluate(() => [...document.querySelectorAll('flt-semantics')].map(e => {
   const r = e.getBoundingClientRect();
@@ -29,31 +29,32 @@ const clickAny = async (re, minY = 0) => {
 };
 const goHome = async () => { for (let i = 0; i < 4; i++) { await clickAny('^(Back|Atrás)$'); } };
 await shot('01-hoy');
-await p.mouse.move(180, 400); await p.mouse.wheel(0, 450); await shot('02-cartelera');
-await p.mouse.wheel(0, -2000); await p.waitForTimeout(800);
+await p.mouse.move(180, 400);
+await p.mouse.wheel(0, 500); await shot('02-cartelera');
+await p.mouse.wheel(0, 500); await shot('02b-cartelera');
+await p.mouse.wheel(0, -3000); await p.waitForTimeout(800);
 const play = (await sem()).filter(e => /JUGAR|PLAY/.test(e.l) && e.w < 340)[0];
 if (play) await p.mouse.click(play.x, play.y); else await p.mouse.click(180, 330);
 await p.waitForTimeout(2500);
-let gotQ = false, gotSol = false, gotRes = false;
-for (let n = 0; n < 14; n++) {
-  const t = await text();
-  log(`q${n}: ${t.slice(0, 300)}`);
-  if (/Pregunta \d+ de|Question \d+ of/i.test(t)) {
-    const trailer = /tráiler|trailer/i.test(t);
-    if (!gotQ && !trailer) { await shot('03-pregunta'); gotQ = true; }
-    const opt = (await sem()).filter(e => /^A /.test(e.l))[0];
-    if (opt) { await p.mouse.click(opt.x, opt.y); await p.waitForTimeout(1500);
-      if (!gotSol && gotQ) { await shot('04-acierto'); gotSol = true; } }
-    await clickAny('siguiente|next|continuar|continue|resultado|result|finalizar|finish', 300);
-  } else if (!gotRes && n > 1) { await shot('05-resultado'); gotRes = true; log('RESULTADO ' + t.slice(0, 300)); break; }
-  else { await clickAny('siguiente|next|continuar|continue|resultado|finalizar', 300); }
+for (let n = 1; n <= 10; n++) {
+  const all = await sem();
+  const t = all.map(e => e.l).join(' | ');
+  log(`q${n}: ${t.slice(0, 220)}`);
+  if (!/Pregunta \d+ de|Question \d+ of/i.test(t)) { await shot('05-resultado'); log('RESULTADO ' + t.slice(0, 400)); break; }
+  await shot(`q${String(n).padStart(2, '0')}`);
+  const bad = /^(Back|Atrás)|Reportar|Report|pts$|^(Fácil|Medio|Difícil|Easy|Medium|Hard)|VS$|\?/i;
+  let opt = all.find(e => /^A /.test(e.l)) || all.find(e => e.h >= 48 && e.y > 280 && e.w <= 330 && !bad.test(e.l));
+  if (opt) { await p.mouse.click(opt.x, opt.y); await shot(`r${String(n).padStart(2, '0')}`); }
+  await p.waitForTimeout(3500);
 }
+await p.waitForTimeout(2000);
+await shot('05b-final');
 await goHome();
 await shot('06-vuelta');
 if (await clickAny('^(Rankings)$')) await shot('07-ranking');
 if (await clickAny('^(Perfil|Profile)$')) await shot('08-perfil');
 await clickAny('^(Hoy|Today)$');
-await p.mouse.move(180, 400); await p.mouse.wheel(0, 450); await p.waitForTimeout(800);
+await p.mouse.move(180, 400); await p.mouse.wheel(0, 700); await p.waitForTimeout(800); await shot('09-modos');
 for (const [re, name] of [['Colección|Collection', '09-coleccion'], ['Película misteriosa|Mystery film', '10-misteriosa'], ['Duelos|Duels', '11-duelos']]) {
   if (await clickAny(re, 150)) { await shot(name); await goHome(); await p.mouse.move(180, 400); await p.mouse.wheel(0, 450); await p.waitForTimeout(800); }
   else log('NO ' + re);
