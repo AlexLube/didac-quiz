@@ -33,6 +33,7 @@ class Api {
     'streak_restore_unavailable', 'profile_required', 'challenge_still_open', 'question_not_seen',
     'invalid_league_name', 'league_not_found', 'league_full', 'too_many_leagues', 'not_a_member',
     'not_league_owner', 'not_admin', 'question_not_found', 'challenge_already_open', 'invalid_guess', 'player_not_found', 'duel_self', 'too_many_duels',
+    'room_not_found', 'room_started', 'room_full', 'room_empty', 'few_cards',
   ];
 
   Future<dynamic> _rpc(String fn, [Map<String, dynamic>? params]) async {
@@ -54,7 +55,21 @@ class Api {
   Future<Map<String, dynamic>> submitAnswer(int position, Object? answer) async =>
       asMap(await _rpc('submit_answer', {'p_position': position, 'p_answer': answer}));
 
-  Future<List<Map<String, dynamic>>> moviolaDeck() async => asMapList(await _rpc('moviola_deck', {'p_n': 80}));
+  Future<List<Map<String, dynamic>>> moviolaDeck(String theme) async =>
+      asMapList(await _rpc('moviola_deck', {'p_n': 80, 'p_theme': theme}));
+  Future<Map<String, dynamic>> moviolaDaily() async => asMap(await _rpc('moviola_daily'));
+  Future<Map<String, dynamic>> moviolaDailyPlace(int position, int slot) async =>
+      asMap(await _rpc('moviola_daily_place', {'p_position': position, 'p_slot': slot}));
+  Future<Map<String, dynamic>> roomCreate(String theme, int target) async =>
+      asMap(await _rpc('moviola_room_create', {'p_theme': theme, 'p_target': target}));
+  Future<Map<String, dynamic>> roomJoin(String code, String name) async =>
+      asMap(await _rpc('moviola_room_join', {'p_code': code, 'p_name': name}));
+  Future<Map<String, dynamic>> roomState(String code) async =>
+      asMap(await _rpc('moviola_room_state', {'p_code': code}));
+  Future<Map<String, dynamic>> roomAnswer(String code, int round, int slot) async =>
+      asMap(await _rpc('moviola_room_answer', {'p_code': code, 'p_round': round, 'p_slot': slot}));
+  Future<Map<String, dynamic>> roomAdvance(String code) async =>
+      asMap(await _rpc('moviola_room_advance', {'p_code': code}));
 
   Future<Map<String, dynamic>> mysteryToday() async => asMap(await _rpc('mystery_today'));
 

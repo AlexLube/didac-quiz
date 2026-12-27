@@ -833,3 +833,69 @@ def test_moviola_deck_no_destripa_los_retos(db):
     finally:
         db.execute("delete from challenges where challenge_date = '2099-01-01'")
         db.execute("delete from questions where id = any(%s)", ([libre, reservada] + otras,))
+
+
+def _as_user(db, alias=None):
+    uid = db.execute("insert into auth.users default values returning id").fetchone()[0]
+    db.execute("select set_config('request.jwt.claim.sub', %s, false)", (str(uid),))
+    return uid
+
+
+def _switch(db, uid):
+    db.execute("select set_config('request.jwt.claim.sub', %s, false)", (str(uid),))
+
+
+def _moviola_cards(db, n=30):
+    for i in range(n):
+        db.execute("""insert into moviola_cards (qid, image_url, title, year, tags)
+                      values (%s, 'https://x/i.jpg', %s, %s, '{all,80s}') on conflict do nothing""",
+                   (f"M{i}", json.dumps({"es": f"P{i}"}), 1950 + i))
+
+
+def _slot(line, year):
+    return sum(1 for c in line if c["year"] < year)
+
+
+def test_moviola_diaria(db):
+    _moviola_cards(db)
+    _as_user(db)
+    st = db.execute("select moviola_daily()").fetchone()[0]
+    assert st["available"] and "year" not in st["current"] and len(st["line"]) == 1
+    cards = db.execute("select cards from moviola_days").fetchone()[0]
+    for pos in range(10):
+        year = db.execute("select year from moviola_cards where qid = %s", (cards[pos + 1],)).fetchone()[0]
+        slot = _slot(st["line"], year)
+        if pos == 0:  # un fallo a propósito
+            slot = 1 - slot
+        st = db.execute("select moviola_daily_place(%s, %s)", (pos, slot)).fetchone()[0]
+        assert st["correct"] == (pos != 0)
+    assert st["finished"] and len(st["line"]) == 11 and st["current"] is None
+    with pytest.raises(psycopg.errors.RaiseException):
+        db.execute("select moviola_daily_place(10, 0)")
+
+
+def test_moviola_tele(db):
+    _moviola_cards(db)
+    host = _as_user(db)
+    code = db.execute("select moviola_room_create('all', 3)").fetchone()[0]["code"]
+    ana = _as_user(db)
+    db.execute("select moviola_room_join(%s, 'Ana')", (code.lower(),))
+    for _ in range(2):
+        _switch(db, host)
+        st = db.execute("select moviola_room_advance(%s)", (code,)).fetchone()[0]
+        assert "year" not in st["card"]
+        _switch(db, ana)
+        st = db.execute("select moviola_room_state(%s)", (code,)).fetchone()[0]
+        qid = db.execute("select current from moviola_rooms where code = %s", (code,)).fetchone()[0]
+        year = db.execute("select year from moviola_cards where qid = %s", (qid,)).fetchone()[0]
+        db.execute("select moviola_room_answer(%s, %s, %s)", (code, st["round"], _slot(st["me"]["line"], year)))
+        with pytest.raises(psycopg.errors.RaiseException):
+            db.execute("select moviola_room_advance(%s)", (code,))  # solo la tele
+        _switch(db, host)
+        st = db.execute("select moviola_room_advance(%s)", (code,)).fetchone()[0]
+        assert st["revealed"] and st["players"][0]["correct"]
+    assert st["over"] and st["players"][0]["cards"] == 3
+    _as_user(db)
+    with pytest.raises(psycopg.errors.RaiseException):
+        db.execute("select moviola_room_state(%s)", (code,))
+    assert len(db.execute("select moviola_deck(20, '80s')").fetchone()[0]) == 20

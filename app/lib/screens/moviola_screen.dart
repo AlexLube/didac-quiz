@@ -1,15 +1,22 @@
 import 'package:flutter/material.dart';
 
 import '../app_state.dart';
+import '../services/ads.dart';
 import '../services/api.dart';
+import '../services/collection.dart';
 import '../services/moviola.dart';
 import '../services/sfx.dart';
 import '../strings.dart';
 import '../theme.dart';
+import '../widgets/audio_clip.dart';
 import '../widgets/common.dart';
 import '../widgets/marquee.dart';
 import '../widgets/mascot.dart';
+import '../widgets/moviola_widgets.dart';
 import '../widgets/trailer.dart';
+import '../widgets/unlock_dialog.dart';
+import 'moviola_daily_screen.dart';
+import 'moviola_room_screen.dart';
 
 /// «La moviola»: ordenar fotogramas por año, en solitario o pasando el móvil.
 class MoviolaScreen extends StatefulWidget {
@@ -28,6 +35,12 @@ class _MoviolaScreenState extends State<MoviolaScreen> {
   bool _showTrailer = false;
   bool _showResult = false;
   MoviolaGame? _game;
+  String _theme = 'all';
+  bool _blurMode = false;
+  int _blur = 0; // 2 = muy borroso, 0 = nítido
+  MoviolaPlayer? _thief;
+  bool _counted = false;
+  final Set<String> _unlockedThemes = {'all', 'family'};
 
   @override
   void dispose() {
@@ -40,7 +53,12 @@ class _MoviolaScreenState extends State<MoviolaScreen> {
   Future<void> _start() async {
     setState(() => _loading = true);
     try {
-      final rows = await AppState.instance.api.moviolaDeck();
+      // Con publicidad activada, las temáticas se abren viendo un anuncio (una vez por visita).
+      if (Ads.available && !_unlockedThemes.contains(_theme)) {
+        if (!await Ads.showRewarded()) return;
+        _unlockedThemes.add(_theme);
+      }
+      final rows = await AppState.instance.api.moviolaDeck(_theme);
       final names = [
         for (var i = 0; i < _names.length; i++)
           _names[i].text.trim().isEmpty ? tr('moviola_player', {'n': '${i + 1}'}) : _names[i].text.trim(),
@@ -55,6 +73,9 @@ class _MoviolaScreenState extends State<MoviolaScreen> {
         _game = MoviolaGame(names, deck, target: _target);
         _showTrailer = false;
         _showResult = false;
+        _counted = false;
+        _thief = null;
+        _blur = _blurMode ? 2 : 0;
       });
     } catch (e) {
       if (mounted) showSnack(context, e is ApiError ? e.message : tr('error_generic'));
@@ -66,12 +87,37 @@ class _MoviolaScreenState extends State<MoviolaScreen> {
   void _act(VoidCallback action) => setState(() {
         action();
         _showTrailer = false;
+        _thief = null;
+        _blur = _blurMode ? 2 : 0;
       });
 
   void _place(int slot) {
-    final ok = _game!.place(slot);
+    final g = _game!;
+    final thief = _thief;
+    final ok = thief != null ? g.steal(thief, slot) : g.place(slot, blind: _blur == 2);
     ok ? Sfx.instance.ok() : Sfx.instance.bad();
-    setState(() => _showTrailer = false);
+    setState(() {
+      _showTrailer = false;
+      _thief = null;
+      if (g.revealed) _blur = 0;
+    });
+    if (g.over) _finished(g);
+  }
+
+  /// Ganar una partida cuenta para la colección de personajes; al final, anuncio si está activado.
+  Future<void> _finished(MoviolaGame g) async {
+    if (_counted) return;
+    _counted = true;
+    if (g.winner != null && g.target >= 5) {
+      await Collection.instance.addWin();
+      final chars = await Collection.instance.takeNew();
+      if (mounted && chars.isNotEmpty) await showCharactersUnlocked(context, chars);
+    }
+  }
+
+  Future<void> _seeResult() async {
+    setState(() => _showResult = true);
+    await Ads.showInterstitial();
   }
 
   @override
@@ -87,6 +133,24 @@ class _MoviolaScreenState extends State<MoviolaScreen> {
         padding: const EdgeInsets.all(16),
         children: [
           MascotSays(pose: MascotPose.point, text: tr('moviola_intro')),
+          const SizedBox(height: 12),
+          Row(children: [
+            Expanded(
+              child: OutlinedButton(
+                onPressed: () => Navigator.of(context)
+                    .push(MaterialPageRoute(builder: (_) => const MoviolaDailyScreen())),
+                child: Text(tr('moviola_daily'), textAlign: TextAlign.center),
+              ),
+            ),
+            const SizedBox(width: 8),
+            Expanded(
+              child: OutlinedButton(
+                onPressed: () => Navigator.of(context)
+                    .push(MaterialPageRoute(builder: (_) => const MoviolaRoomScreen())),
+                child: Text(tr('moviola_tv'), textAlign: TextAlign.center),
+              ),
+            ),
+          ]),
           const SizedBox(height: 16),
           for (var i = 0; i < _names.length; i++)
             Padding(
@@ -116,6 +180,15 @@ class _MoviolaScreenState extends State<MoviolaScreen> {
               ),
           ]),
           const SizedBox(height: 8),
+          SectionTitle(tr('moviola_theme')),
+          MoviolaThemePicker(value: _theme, onChanged: (t) => setState(() => _theme = t)),
+          SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            title: Text(tr('moviola_blur')),
+            subtitle: Text(tr('moviola_blur_sub')),
+            value: _blurMode,
+            onChanged: (v) => setState(() => _blurMode = v),
+          ),
           SectionTitle(tr('moviola_target')),
           SegmentedButton<int>(
             segments: [for (final n in const [5, 7, 10]) ButtonSegment(value: n, label: Text('$n'))],
@@ -129,7 +202,8 @@ class _MoviolaScreenState extends State<MoviolaScreen> {
 
   Widget _turn(MoviolaGame g) {
     final card = g.current!;
-    final p = g.player;
+    final p = _thief ?? g.player;
+    final canPlace = !g.over && (!g.placed || _thief != null);
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
@@ -149,106 +223,90 @@ class _MoviolaScreenState extends State<MoviolaScreen> {
             endS: card.trailerEnd,
           )
         else
-          _still(g, card),
+          MoviolaStill(
+            url: card.imageUrl,
+            blur: _blur,
+            onBroken: g.placed ? null : () => _act(g.discardBroken),
+          ),
         const SizedBox(height: 4),
         Text(card.attribution, style: const TextStyle(fontSize: 10, color: AppColors.textMuted)),
         const SizedBox(height: 10),
-        if (!g.placed) ...[
-          Row(children: [
-            if (card.trailerId != null && !_showTrailer)
-              Expanded(
-                child: OutlinedButton(
-                  onPressed: () => setState(() {
-                    g.usedTrailer = true;
-                    _showTrailer = true;
-                  }),
-                  child: Text(tr('moviola_trailer'), textAlign: TextAlign.center),
-                ),
-              ),
-            if (card.trailerId != null && !_showTrailer) const SizedBox(width: 8),
-            Expanded(
-              child: OutlinedButton(
-                onPressed: g.canSkip ? () => _act(g.skip) : null,
-                child: Text(tr('moviola_skip'), textAlign: TextAlign.center),
-              ),
-            ),
-          ]),
-          const SizedBox(height: 14),
-          SectionTitle(tr('moviola_where')),
-        ] else ...[
-          GlassCard(
-            borderColor: g.lastCorrect! ? AppColors.success : AppColors.error,
-            child: Column(children: [
-              Text(tr(g.lastCorrect! ? 'moviola_right' : 'moviola_wrong'),
-                  style: TextStyle(
-                      fontWeight: FontWeight.w800, color: g.lastCorrect! ? AppColors.success : AppColors.error)),
-              const SizedBox(height: 6),
-              Text('${Strings.pick(card.title)} (${card.year})',
-                  textAlign: TextAlign.center, style: AppFonts.marquee(26)),
-            ]),
-          ),
-          if (g.canClaimBonus)
-            TextButton(onPressed: () => setState(g.claimBonus), child: Text(tr('moviola_bonus'))),
-          FilledButton(
-            onPressed: g.over ? () => setState(() => _showResult = true) : () => _act(g.next),
-            child: Text(tr(g.over ? 'see_result' : 'moviola_next')),
-          ),
-          const SizedBox(height: 14),
-        ],
-        ..._timeline(g),
+        if (!g.placed) ..._helps(g, card),
+        if (g.stealing) ..._stealPanel(g),
+        if (g.revealed) ..._reveal(g, card),
+        if (canPlace) SectionTitle(tr('moviola_where')),
+        MoviolaTimeline(
+          line: [for (final c in p.line) (title: Strings.pick(c.title), year: c.year)],
+          onSlot: canPlace ? _place : null,
+        ),
       ],
     );
   }
 
-  Widget _still(MoviolaGame g, MoviolaCard card) => ClipRRect(
-        borderRadius: BorderRadius.circular(16),
-        child: AspectRatio(
-          aspectRatio: 16 / 9,
-          child: Image.network(
-            card.imageUrl,
-            key: ValueKey(card.imageUrl),
-            fit: BoxFit.cover,
-            loadingBuilder: (_, child, progress) =>
-                progress == null ? child : const Center(child: CircularProgressIndicator()),
-            errorBuilder: (_, __, ___) => Center(
-              child: TextButton(
-                onPressed: g.placed ? null : () => _act(g.discardBroken),
-                child: Text(tr('moviola_broken')),
-              ),
+  List<Widget> _helps(MoviolaGame g, MoviolaCard card) => [
+        for (final h in const ['director', 'cast'])
+          if (g.boughtHints.contains(h))
+            Padding(
+              padding: const EdgeInsets.only(bottom: 6),
+              child: Text('${tr('moviola_hint_$h')}: ${card.hints[h]}'),
             ),
-          ),
-        ),
-      );
+        if (g.boughtHints.contains('audio')) AudioClip(key: ValueKey(card.hints['audio']), url: card.hints['audio']!),
+        Wrap(spacing: 8, runSpacing: 8, children: [
+          if (_blur > 0) ActionChip(label: Text(tr('moviola_focus')), onPressed: () => setState(() => _blur--)),
+          if (card.trailerId != null && !_showTrailer)
+            ActionChip(
+              label: Text(tr('moviola_trailer')),
+              onPressed: () => setState(() {
+                g.usedTrailer = true;
+                _showTrailer = true;
+              }),
+            ),
+          for (final h in const ['director', 'cast', 'audio'])
+            if (g.canBuy(h))
+              ActionChip(label: Text('${tr('moviola_hint_$h')} (1 🎟️)'), onPressed: () => setState(() => g.buy(h))),
+          if (g.canSkip) ActionChip(label: Text(tr('moviola_skip')), onPressed: () => _act(g.skip)),
+        ]),
+        const SizedBox(height: 14),
+      ];
 
-  /// La línea del jugador, de más antigua a más reciente, con los huecos para colocar.
-  List<Widget> _timeline(MoviolaGame g) {
-    final line = g.player.line;
-    Widget slot(int i) => Padding(
-          padding: const EdgeInsets.only(bottom: 8),
-          child: OutlinedButton.icon(
-            onPressed: () => _place(i),
-            icon: const Icon(Icons.add_rounded, size: 18),
-            label: Text(i == 0
-                ? tr('moviola_before', {'y': '${line.first.year}'})
-                : i == line.length
-                    ? tr('moviola_after', {'y': '${line.last.year}'})
-                    : tr('moviola_between', {'a': '${line[i - 1].year}', 'b': '${line[i].year}'})),
-          ),
-        );
-    return [
-      for (var i = 0; i <= line.length; i++) ...[
-        // Entre dos cartas del mismo año no hace falta hueco: ya valen los de los lados.
-        if (!g.placed && !g.over && (i == 0 || i == line.length || line[i - 1].year != line[i].year)) slot(i),
-        if (i < line.length)
-          Card(
-            child: ListTile(
-              leading: Text('${line[i].year}', style: AppFonts.marquee(24, color: AppColors.accent)),
-              title: Text(Strings.pick(line[i].title)),
+  /// Fallo en grupo: la carta sigue tapada hasta que alguien la robe o se renuncie.
+  List<Widget> _stealPanel(MoviolaGame g) => [
+        GlassCard(
+          borderColor: AppColors.error,
+          child: Column(children: [
+            Text(tr('moviola_steal'), textAlign: TextAlign.center),
+            const SizedBox(height: 8),
+            Wrap(spacing: 8, children: [
+              for (final t in g.thieves)
+                ChoiceChip(
+                  label: Text(t.name),
+                  selected: _thief == t,
+                  onSelected: (_) => setState(() => _thief = t),
+                ),
+            ]),
+            TextButton(
+              onPressed: () => setState(() {
+                g.declineSteal();
+                _thief = null;
+                _blur = 0;
+              }),
+              child: Text(tr('moviola_no_steal')),
             ),
-          ),
-      ],
-    ];
-  }
+          ]),
+        ),
+        const SizedBox(height: 10),
+      ];
+
+  List<Widget> _reveal(MoviolaGame g, MoviolaCard card) => [
+        MoviolaReveal(title: Strings.pick(card.title), year: card.year, correct: g.lastCorrect),
+        if (g.canClaimBonus)
+          TextButton(onPressed: () => setState(g.claimBonus), child: Text(tr('moviola_bonus'))),
+        FilledButton(
+          onPressed: g.over ? _seeResult : () => _act(g.next),
+          child: Text(tr(g.over ? 'see_result' : 'moviola_next')),
+        ),
+        const SizedBox(height: 14),
+      ];
 
   Widget _result(MoviolaGame g) {
     final ranking = [...g.players]..sort((a, b) => b.line.length - a.line.length);

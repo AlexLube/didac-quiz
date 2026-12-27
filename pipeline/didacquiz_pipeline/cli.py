@@ -147,6 +147,23 @@ def cmd_yearly(args) -> None:
     cmd_upload(args)
 
 
+def cmd_moviola(args) -> None:
+    """Genera o amplía el mazo propio de «La moviola» y lo sube a Supabase."""
+    from .media import MediaStore
+    from .moviola import build_cards
+    from .tmdb import enrich
+    cmd_fetch(args)
+    films = load_films(DATA / "films.json")
+    enrich(films, DATA / "tmdb.json")
+    sb = _supabase()
+    cards = build_cards(films, MediaStore(sb.url, sb.h), limit=args.limit)
+    if len(cards) < 100:
+        raise RuntimeError(f"Solo {len(cards)} cartas: no se sube el mazo")
+    for i in range(0, len(cards), 200):
+        sb._post("moviola_cards", cards[i : i + 200], "qid", returning=False)
+    print(f"Mazo subido: {len(cards)} cartas.")
+
+
 def cmd_check(args) -> None:
     left = _supabase().challenges_remaining()
     print(f"Quedan {left} días con reto programado.")
@@ -256,6 +273,10 @@ def main(argv=None) -> None:
                             help="si quedan menos días de retos que estos, genera el mes siguiente")
             sp.set_defaults(days=30)
         sp.set_defaults(fn=fn)
+    sp = sub.add_parser("moviola")
+    common(sp)
+    sp.add_argument("--limit", type=int, default=600, help="películas más conocidas del mazo")
+    sp.set_defaults(fn=cmd_moviola)
     sp = sub.add_parser("report")
     sp.add_argument("--past", type=int, default=15)
     sp.add_argument("--future", type=int, default=30)
