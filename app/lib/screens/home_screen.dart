@@ -17,7 +17,6 @@ import '../services/reminders.dart';
 import '../widgets/logo.dart';
 import '../widgets/mascot.dart';
 import '../widgets/marquee.dart';
-import '../widgets/poster.dart';
 import '../widgets/season.dart';
 import '../widgets/unlock_dialog.dart';
 import 'achievements_screen.dart';
