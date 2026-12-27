@@ -54,6 +54,8 @@ class Api {
   Future<Map<String, dynamic>> submitAnswer(int position, Object? answer) async =>
       asMap(await _rpc('submit_answer', {'p_position': position, 'p_answer': answer}));
 
+  Future<List<Map<String, dynamic>>> moviolaDeck() async => asMapList(await _rpc('moviola_deck', {'p_n': 80}));
+
   Future<Map<String, dynamic>> mysteryToday() async => asMap(await _rpc('mystery_today'));
 
   Future<Map<String, dynamic>> mysteryGuess(String title) async =>

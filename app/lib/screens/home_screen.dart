@@ -23,6 +23,7 @@ import 'achievements_screen.dart';
 import 'auth_screens.dart';
 import 'collection_screen.dart';
 import 'duels_screen.dart';
+import 'moviola_screen.dart';
 import 'mystery_screen.dart';
 import 'play_screen.dart';
 import 'profile_screen.dart';
@@ -323,6 +324,18 @@ class _TodayTabState extends State<TodayTab> {
           const SizedBox(height: 10),
           const SizedBox(height: 8),
           SectionTitle(tr('billboard')),
+          SizedBox(
+            height: 130,
+            width: double.infinity,
+            child: _ModeTile(
+              title: tr('tile_moviola'),
+              subtitle: tr('tile_moviola_sub'),
+              pose: MascotPose.point,
+              colors: const [Color(0xFF1F6F6A), Color(0xFF0B2624)],
+              onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const MoviolaScreen())),
+            ),
+          ),
+          const SizedBox(height: 12),
           GridView.count(
             crossAxisCount: 2,
             crossAxisSpacing: 12,
