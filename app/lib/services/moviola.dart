@@ -7,6 +7,9 @@ class MoviolaCard {
   final String? trailerId;
   final int trailerStart, trailerEnd;
 
+  /// Pistas de pago: «director», «cast» y «audio» (dirección de la banda sonora).
+  final Map<String, String> hints;
+
   const MoviolaCard({
     required this.imageUrl,
     required this.year,
@@ -15,6 +18,7 @@ class MoviolaCard {
     this.trailerId,
     this.trailerStart = 0,
     this.trailerEnd = 0,
+    this.hints = const {},
   });
 
   factory MoviolaCard.fromJson(Map<String, dynamic> j) {
@@ -27,6 +31,7 @@ class MoviolaCard {
       trailerId: t['youtube'] as String?,
       trailerStart: (t['start'] as num?)?.toInt() ?? 0,
       trailerEnd: (t['end'] as num?)?.toInt() ?? 0,
+      hints: j['hints'] is Map ? (j['hints'] as Map).map((k, v) => MapEntry('$k', '$v')) : const {},
     );
   }
 }
@@ -58,6 +63,9 @@ class MoviolaGame {
   bool bonusClaimed = false;
   bool over = false;
   MoviolaPlayer? winner;
+  /// Tras un fallo en grupo: otro puede gastar una ficha y llevarse la carta.
+  bool stealing = false;
+  final Set<String> boughtHints = {};
 
   MoviolaGame(List<String> names, List<MoviolaCard> deck, {this.target = 10})
       : players = [for (final n in names) MoviolaPlayer(n)],
@@ -74,27 +82,57 @@ class MoviolaGame {
   MoviolaPlayer get player => players[turn];
   bool get solo => players.length == 1;
   bool get placed => lastCorrect != null;
+  /// ¿Se puede enseñar ya título y año?
+  bool get revealed => placed && !stealing;
+  List<MoviolaPlayer> get thieves => [for (final p in players) if (p != player && p.tokens > 0) p];
   int get cardsLeft => _deck.length;
 
   /// Coloca la carta actual en el hueco [slot] (0 = antes de la primera).
-  bool place(int slot) {
+  /// [blind]: se colocó con el fotograma sin enfocar; si acierta, gana una ficha.
+  bool place(int slot, {bool blind = false}) {
     final card = current;
     if (card == null || placed || over) return false;
     final ok = player.fits(card, slot);
     lastCorrect = ok;
     if (ok) {
       player.line.insert(slot, card);
+      if (blind && player.tokens < maxTokens) player.tokens++;
       if (player.line.length >= target) _finish(player);
     } else if (solo) {
       player.lives--;
       if (player.lives <= 0) _finish(null);
+    } else {
+      stealing = thieves.isNotEmpty;
     }
     return ok;
   }
 
+  bool steal(MoviolaPlayer thief, int slot) {
+    if (!stealing || !thieves.contains(thief)) return false;
+    thief.tokens--;
+    stealing = false;
+    final ok = thief.fits(current!, slot);
+    if (ok) {
+      thief.line.insert(slot, current!);
+      if (thief.line.length >= target) _finish(thief);
+    }
+    return ok;
+  }
+
+  void declineSteal() => stealing = false;
+
+  bool canBuy(String hint) =>
+      !placed && !over && player.tokens > 0 && !boughtHints.contains(hint) && current!.hints.containsKey(hint);
+
+  void buy(String hint) {
+    if (!canBuy(hint)) return;
+    player.tokens--;
+    boughtHints.add(hint);
+  }
+
   /// Ficha extra por decir el título antes de destapar (lo confirma la mesa).
   /// No vale si se ha usado el tráiler, que enseña el título.
-  bool get canClaimBonus => placed && !usedTrailer && !bonusClaimed && player.tokens < maxTokens;
+  bool get canClaimBonus => revealed && !usedTrailer && !bonusClaimed && player.tokens < maxTokens;
 
   void claimBonus() {
     if (!canClaimBonus) return;
@@ -110,6 +148,7 @@ class MoviolaGame {
     player.tokens--;
     current = _deck.removeLast();
     usedTrailer = false;
+    boughtHints.clear();
   }
 
   /// Descarta sin coste una carta cuya imagen no carga.
@@ -118,7 +157,7 @@ class MoviolaGame {
   }
 
   void next() {
-    if (!placed || over) return;
+    if (!revealed || over) return;
     turn = (turn + 1) % players.length;
     _draw();
   }
@@ -135,6 +174,7 @@ class MoviolaGame {
     lastCorrect = null;
     usedTrailer = false;
     bonusClaimed = false;
+    boughtHints.clear();
   }
 
   void _finish(MoviolaPlayer? w) {

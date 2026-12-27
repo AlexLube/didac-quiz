@@ -11,7 +11,25 @@ class Collection {
   static const _avatarKey = 'avatar_character';
   static const _seenKey = 'characters_seen';
 
-  static int games() => Achievements.instance.progress.values['games'] ?? 0;
+  static const _winsKey = 'moviola_wins';
+  static int _wins = 0;
+
+  /// Partidas que cuentan para desbloquear: retos jugados y victorias en «La moviola».
+  static int games() => (Achievements.instance.progress.values['games'] ?? 0) + _wins;
+
+  Future<void> _loadWins() async {
+    try {
+      _wins = (await SharedPreferences.getInstance()).getInt(_winsKey) ?? 0;
+    } catch (_) {}
+  }
+
+  Future<void> addWin() async {
+    await _loadWins();
+    _wins++;
+    try {
+      await (await SharedPreferences.getInstance()).setInt(_winsKey, _wins);
+    } catch (_) {}
+  }
 
   static List<CineCharacter> unlocked() =>
       cineCharacters.where((c) => c.unlockedWith(games())).toList();
@@ -25,6 +43,7 @@ class Collection {
   }
 
   Future<CineCharacter?> avatar() async {
+    await _loadWins();
     final id = await avatarId();
     if (id == null) return null;
     final c = cineCharacters.where((c) => c.asset == id).firstOrNull;
@@ -44,6 +63,7 @@ class Collection {
 
   /// Personajes desbloqueados desde la última vez que se celebró (como mucho, los 3 últimos).
   Future<List<CineCharacter>> takeNew() async {
+    await _loadWins();
     try {
       final p = await SharedPreferences.getInstance();
       final all = unlocked();
