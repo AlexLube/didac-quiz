@@ -1,0 +1,17 @@
+
+::group::✅ Passing tests
+✅ /home/runner/work/didac-quiz/didac-quiz/app/test/moviola_test.dart: solo vale el hueco que respeta el orden; el mismo año vale a ambos lados
+✅ /home/runner/work/didac-quiz/didac-quiz/app/test/moviola_test.dart: turnos, fichas y victoria
+✅ /home/runner/work/didac-quiz/didac-quiz/app/test/moviola_test.dart: en solitario se pierde al tercer fallo
+✅ /home/runner/work/didac-quiz/didac-quiz/app/test/logic_test.dart: el texto para compartir no revela respuestas
+✅ /home/runner/work/didac-quiz/didac-quiz/app/test/moviola_test.dart: el tráiler anula la ficha por acertar el título
+✅ /home/runner/work/didac-quiz/didac-quiz/app/test/logic_test.dart: cuenta atrás hasta la medianoche UTC
+✅ /home/runner/work/didac-quiz/didac-quiz/app/test/moviola_test.dart: robo: gasta una ficha y se lleva la carta
+✅ /home/runner/work/didac-quiz/didac-quiz/app/test/moviola_test.dart: pistas de pago y premio por colocar sin enfocar
+✅ /home/runner/work/didac-quiz/didac-quiz/app/test/logic_test.dart: pregunta: comodín solo con 4 opciones de elección
+✅ /home/runner/work/didac-quiz/didac-quiz/app/test/moviola_test.dart: lee la carta que manda el servidor
+✅ /home/runner/work/didac-quiz/didac-quiz/app/test/logic_test.dart: textos en dos idiomas
+✅ /home/runner/work/didac-quiz/didac-quiz/app/test/logic_test.dart: puntos por rapidez: bajan cada tercio del tiempo y nunca bajan de 1
+::endgroup::
+
+🎉 12 tests passed.
