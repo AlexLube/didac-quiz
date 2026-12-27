@@ -5,6 +5,7 @@ import '../app_state.dart';
 import '../models.dart';
 import '../strings.dart';
 import '../theme.dart';
+import '../widgets/poster.dart';
 import '../widgets/common.dart';
 
 /// Soluciones del reto de ayer (ya cerrado para todo el mundo).
@@ -57,9 +58,9 @@ class _SolutionsScreenState extends State<SolutionsScreen> {
     final questions = asMapList(d['questions']);
     return ListView.separated(
       padding: const EdgeInsets.all(16),
-      itemCount: questions.length,
+      itemCount: questions.length + 1,
       separatorBuilder: (_, i) => const SizedBox(height: 12),
-      itemBuilder: (_, i) => _SolutionCard(questions[i]),
+      itemBuilder: (_, i) => i == 0 ? const ModeHeader('soluciones') : _SolutionCard(questions[i - 1]),
     );
   }
 }

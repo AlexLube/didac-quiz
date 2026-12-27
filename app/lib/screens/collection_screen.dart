@@ -5,6 +5,7 @@ import '../services/achievements.dart';
 import '../services/collection.dart';
 import '../strings.dart';
 import '../theme.dart';
+import '../widgets/poster.dart';
 import '../widgets/marquee.dart';
 import '../widgets/mascot.dart';
 
@@ -25,6 +26,7 @@ class CollectionScreen extends StatelessWidget {
         child: ListView(
           padding: const EdgeInsets.all(16),
           children: [
+            const ModeHeader('coleccion'),
             const Center(child: Mascot(pose: MascotPose.ticket, size: 110)),
             const SizedBox(height: 6),
             Text(tr('collection_count', {'n': '$got', 'm': '${cineCharacters.length}'}),

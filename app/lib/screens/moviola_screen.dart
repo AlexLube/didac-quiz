@@ -8,6 +8,7 @@ import '../services/moviola.dart';
 import '../services/sfx.dart';
 import '../strings.dart';
 import '../theme.dart';
+import '../widgets/poster.dart';
 import '../widgets/audio_clip.dart';
 import '../widgets/common.dart';
 import '../widgets/marquee.dart';
@@ -132,6 +133,7 @@ class _MoviolaScreenState extends State<MoviolaScreen> {
   Widget _setup() => ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          const ModeHeader('moviola'),
           MascotSays(pose: MascotPose.point, text: tr('moviola_intro')),
           const SizedBox(height: 12),
           Row(children: [

@@ -7,6 +7,7 @@ import '../models.dart';
 import '../services/api.dart';
 import '../strings.dart';
 import '../theme.dart';
+import '../widgets/poster.dart';
 import '../widgets/common.dart';
 import '../widgets/marquee.dart';
 import '../widgets/mascot.dart';
@@ -80,6 +81,7 @@ class _MoviolaRoomScreenState extends State<MoviolaRoomScreen> {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
+        const ModeHeader('tele'),
         MascotSays(pose: MascotPose.point, text: tr('moviola_room_intro')),
         const SizedBox(height: 16),
         TextField(
