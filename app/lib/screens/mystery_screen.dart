@@ -7,6 +7,7 @@ import '../models.dart';
 import '../services/api.dart';
 import '../strings.dart';
 import '../theme.dart';
+import '../widgets/poster.dart';
 import '../widgets/common.dart';
 import '../widgets/mascot.dart';
 import '../widgets/marquee.dart';
@@ -118,6 +119,7 @@ class _MysteryScreenState extends State<MysteryScreen> {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
+        const ModeHeader('misteriosa'),
         MascotSays(
           pose: finished ? (solved ? MascotPose.trophy : MascotPose.sad) : MascotPose.torch,
           text: finished

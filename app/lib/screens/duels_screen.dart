@@ -5,6 +5,7 @@ import '../models.dart';
 import '../services/api.dart';
 import '../strings.dart';
 import '../theme.dart';
+import '../widgets/poster.dart';
 import '../widgets/common.dart';
 import '../widgets/marquee.dart';
 import '../widgets/mascot.dart';
@@ -100,6 +101,7 @@ class _DuelsScreenState extends State<DuelsScreen> {
         child: ListView(
           padding: const EdgeInsets.all(16),
           children: [
+            const ModeHeader('duelos'),
             MascotSays(pose: MascotPose.doorman, text: tr('duel_intro')),
             const SizedBox(height: 14),
             TextField(

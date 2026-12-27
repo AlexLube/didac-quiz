@@ -21,15 +21,11 @@ import '../widgets/season.dart';
 import '../widgets/unlock_dialog.dart';
 import 'achievements_screen.dart';
 import 'auth_screens.dart';
-import 'collection_screen.dart';
-import 'duels_screen.dart';
-import 'moviola_screen.dart';
-import 'mystery_screen.dart';
+import 'games_screen.dart';
 import 'play_screen.dart';
 import 'profile_screen.dart';
 import 'rankings_screen.dart';
 import 'result_screen.dart';
-import 'solutions_screen.dart';
 
 /// Celebra los personajes desbloqueados desde la última vez.
 Future<void> celebrateCharacters(BuildContext context) async {
@@ -69,7 +65,8 @@ class _HomeShellState extends State<HomeShell> {
   Widget build(BuildContext context) {
     final pages = [
       TodayTab(
-        onOpenRankings: () => setState(() => _tab = 1),
+        onOpenRankings: () => setState(() => _tab = 2),
+        onOpenGames: () => setState(() => _tab = 1),
         onOpenAchievements: () => Navigator.of(context).push(MaterialPageRoute(
           builder: (_) => Scaffold(
             appBar: AppBar(backgroundColor: Colors.transparent, elevation: 0),
@@ -77,6 +74,7 @@ class _HomeShellState extends State<HomeShell> {
           ),
         )),
       ),
+      const GamesTab(),
       const RankingsScreen(),
       const ProfileScreen(),
     ];
@@ -88,6 +86,7 @@ class _HomeShellState extends State<HomeShell> {
         onTap: (i) => setState(() => _tab = i),
         items: [
           (Icons.local_movies_rounded, tr('tab_today')),
+          (Icons.sports_esports_rounded, tr('tab_play')),
           (Icons.leaderboard_rounded, tr('tab_rankings')),
           (Icons.person_rounded, tr('tab_profile')),
         ],
@@ -165,7 +164,9 @@ class _CinemaNavBar extends StatelessWidget {
 class TodayTab extends StatefulWidget {
   final VoidCallback onOpenRankings;
   final VoidCallback onOpenAchievements;
-  const TodayTab({super.key, required this.onOpenRankings, required this.onOpenAchievements});
+  final VoidCallback onOpenGames;
+  const TodayTab(
+      {super.key, required this.onOpenRankings, required this.onOpenGames, required this.onOpenAchievements});
 
   @override
   State<TodayTab> createState() => _TodayTabState();
@@ -276,6 +277,10 @@ class _TodayTabState extends State<TodayTab> {
           _MascotCard(today: t, streak: profile?.streakCurrent ?? 0),
           const SizedBox(height: 14),
           _ChallengeCard(today: t, onPlay: t.available ? _play : null),
+          const SizedBox(height: 16),
+          SectionTitle(tr('billboard'),
+              trailing: TextButton(onPressed: widget.onOpenGames, child: Text(tr('see_all')))),
+          const MoviolaPoster(),
           const SizedBox(height: 14),
           if (_special != null) ...[
             _SpecialBanner(_special!),
@@ -321,121 +326,7 @@ class _TodayTabState extends State<TodayTab> {
                 const Icon(Icons.chevron_right_rounded, color: AppColors.textMuted),
               ]),
             ),
-          const SizedBox(height: 10),
-          const SizedBox(height: 8),
-          SectionTitle(tr('billboard')),
-          SizedBox(
-            height: 130,
-            width: double.infinity,
-            child: _ModeTile(
-              title: tr('tile_moviola'),
-              subtitle: tr('tile_moviola_sub'),
-              pose: MascotPose.point,
-              colors: const [Color(0xFF1F6F6A), Color(0xFF0B2624)],
-              onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const MoviolaScreen())),
-            ),
-          ),
-          const SizedBox(height: 12),
-          GridView.count(
-            crossAxisCount: 2,
-            crossAxisSpacing: 12,
-            mainAxisSpacing: 12,
-            childAspectRatio: 0.98,
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            padding: EdgeInsets.zero,
-            children: [
-              _ModeTile(
-                title: tr('tile_mystery'),
-                subtitle: tr('tile_mystery_sub'),
-                pose: MascotPose.torch,
-                colors: const [Color(0xFF6A3590), Color(0xFF2B1238)],
-                onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const MysteryScreen())),
-              ),
-              _ModeTile(
-                title: tr('tile_duels'),
-                subtitle: tr('tile_duels_sub'),
-                pose: MascotPose.doorman,
-                colors: const [Color(0xFFA8432A), Color(0xFF3B170D)],
-                onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const DuelsScreen())),
-              ),
-              _ModeTile(
-                title: tr('tile_collection'),
-                subtitle: tr('tile_collection_sub',
-                    {'n': Collection.unlocked().length, 't': cineCharacters.length}),
-                pose: MascotPose.ticket,
-                colors: const [Color(0xFF1F6B5C), Color(0xFF0C2B26)],
-                onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const CollectionScreen())),
-              ),
-              _ModeTile(
-                title: tr('tile_solutions'),
-                subtitle: tr('tile_solutions_sub'),
-                pose: MascotPose.reading,
-                colors: const [Color(0xFF8A6A22), Color(0xFF33260D)],
-                onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const SolutionsScreen())),
-              ),
-            ],
-          ),
         ],
-      ),
-    );
-  }
-}
-
-/// Mini-cartel de un modo de juego en la cartelera de la pantalla Hoy.
-class _ModeTile extends StatelessWidget {
-  final String title, subtitle;
-  final MascotPose pose;
-  final List<Color> colors;
-  final VoidCallback onTap;
-  const _ModeTile(
-      {required this.title, required this.subtitle, required this.pose, required this.colors, required this.onTap});
-
-  @override
-  Widget build(BuildContext context) {
-    return Pressable(
-      onTap: onTap,
-      child: Semantics(
-        button: true,
-        label: '$title. $subtitle',
-        child: Container(
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(20),
-            gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: colors),
-            border: Border.all(color: AppColors.text.withValues(alpha: 0.35), width: 1.4),
-            boxShadow: [BoxShadow(color: colors.first.withValues(alpha: 0.35), blurRadius: 14, offset: const Offset(0, 6))],
-          ),
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(19),
-            child: Stack(
-              children: [
-                Positioned(
-                  right: -6,
-                  top: 4,
-                  child: ExcludeSemantics(child: Mascot(pose: pose, size: 96, animate: false)),
-                ),
-                Positioned(
-                  left: 14,
-                  right: 12,
-                  bottom: 12,
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(title.toUpperCase(),
-                          maxLines: 2,
-                          style: AppFonts.marquee(24, spacing: 1)),
-                      const SizedBox(height: 4),
-                      Text(subtitle,
-                          maxLines: 2,
-                          style: TextStyle(fontSize: 11.5, height: 1.2, color: AppColors.text.withValues(alpha: 0.8))),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
       ),
     );
   }
@@ -463,6 +354,11 @@ class _ChallengeCard extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.fromLTRB(20, 18, 20, 20),
         decoration: BoxDecoration(
+          image: const DecorationImage(
+              image: AssetImage('assets/art/sala.webp'),
+              fit: BoxFit.cover,
+              opacity: 0.28,
+              onError: _ignoreArtError),
           color: const Color(0xFF0B0910),
           borderRadius: BorderRadius.circular(15),
           border: Border.all(color: Colors.white.withValues(alpha: 0.06)),
@@ -523,6 +419,8 @@ class _ChallengeCard extends StatelessWidget {
     );
   }
 }
+
+void _ignoreArtError(Object _, StackTrace? __) {}
 
 class _Pill extends StatelessWidget {
   final IconData icon;
