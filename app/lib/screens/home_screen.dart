@@ -9,6 +9,7 @@ import '../share_text.dart';
 import '../strings.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
+import '../data/characters.dart';
 import '../services/achievements.dart';
 import '../services/collection.dart';
 import '../services/levels.dart';
