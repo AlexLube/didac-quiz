@@ -1,3 +1,4 @@
 preparar-base-datos
 # Editar este archivo lanza la tarea indicada en la primera línea.
+# 27-12-2026: aplica la migración 0019 (mazo de «La moviola»).
 # 27-10-2026: aplica la migración 0012 (enlace a las guías de DidacCine en las soluciones).

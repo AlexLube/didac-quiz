@@ -808,3 +808,28 @@ def test_class_report(db):
     assert rep["avg_accuracy"] == 100
     with pytest.raises(Exception, match="not_league_owner"):
         a.call("select league_class_report(%s)", (lg["id"],), today=day)
+
+
+def test_moviola_deck_no_destripa_los_retos(db):
+    """El mazo de «La moviola» nunca usa películas de hoy o de retos futuros."""
+    def still(qid, year):
+        return db.execute(
+            """insert into questions (external_id, format, difficulty, topic, entity_ids, prompt, options,
+                                      answer, explanation, image_url)
+               values (%s,'image_choice',1,'still',array[%s],'{"es":"?"}',
+                       '[{"es":"A"},{"es":"B"},{"es":"C"},{"es":"D"}]','1',%s,'https://x/i.jpg')
+               returning id""",
+            (f"mv-{qid}", qid, json.dumps({"es": f"Peli ({year}) fue dirigida por X."}))).fetchone()[0]
+
+    libre, reservada = still("Qlibre", 1984), still("Qreservada", 2001)
+    otras = make_questions(db, 9, start=9000)
+    db.execute("insert into challenges (challenge_date, question_ids) values ('2099-01-01', %s)",
+               (otras + [reservada],))
+    uid = db.execute("insert into auth.users default values returning id").fetchone()[0]
+    db.execute("select set_config('request.jwt.claim.sub', %s, false)", (str(uid),))
+    try:
+        deck = db.execute("select moviola_deck(20)").fetchone()[0]
+        assert [(c["title"]["es"], c["year"]) for c in deck] == [("B", 1984)]
+    finally:
+        db.execute("delete from challenges where challenge_date = '2099-01-01'")
+        db.execute("delete from questions where id = any(%s)", ([libre, reservada] + otras,))
