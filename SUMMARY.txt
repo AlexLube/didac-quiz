@@ -1,0 +1,2 @@
+commit: 2f746fc385411ec40b2871549e44e86077294a28 outcome: failure
+arranque: OK
