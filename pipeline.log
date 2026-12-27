@@ -1,0 +1,733 @@
+Descargando películas de Wikidata…
+  1895-1930: 146 películas acumuladas
+  1930-1940: 391 películas acumuladas
+  1940-1950: 679 películas acumuladas
+  1950-1960: 1130 películas acumuladas
+  1960-1970: 1672 películas acumuladas
+  1970-1980: 2261 películas acumuladas
+  1980-1990: 3008 películas acumuladas
+  1990-2000: 4112 películas acumuladas
+  2000-2010: 5941 películas acumuladas
+  2010-2020: 7918 películas acumuladas
+  2020-2030: 8743 películas acumuladas
+  detalles: 100/8743
+  detalles: 2100/8743
+  detalles: 4100/8743
+  detalles: 6100/8743
+  detalles: 8100/8743
+  fotos de lugares de rodaje: 972
+  lugares de rodaje con coordenadas: 1859
+  imágenes de dominio público: 9
+8713 películas guardadas en data/films.json
+  música: no encuentro la película de «La cabalgata de las valquirias»
+  música: no encuentro la película de «Obertura de Guillermo Tell»
+  música: no encuentro la película de «Novena sinfonía (Himno a la alegría)»
+  música: no encuentro la película de «Réquiem (Lacrimosa)»
+  música: no encuentro la película de «O mio babbino caro»
+  música: no encuentro la película de «Allegretto de la Séptima sinfonía»
+  música: no encuentro la película de «Dúo de las flores (Lakmé)»
+  música: no encuentro la película de «Intermezzo de Cavalleria rusticana»
+  música: no encuentro la película de «Canon de Pachelbel»
+  música: 17 piezas con grabación libre
+  multimedia: TMDB en 0 películas, bandas sonoras en 0 (sin TMDB_TOKEN: no hay fotogramas ni tráileres)
+Válidas: 115377 · descartadas: 163 · para revisar a mano: 0
+Por dificultad: {1: 9564, 2: 38138, 3: 67675} · por formato: {'choice': 41925, 'decade': 8713, 'true_false': 9771, 'intruder': 9685, 'clues': 14905, 'image_reveal': 485, 'order': 834, 'image_choice': 578, 'audio': 34, 'year_slider': 8708, 'typed_title': 3116, 'pick_two': 8129, 'match': 2451, 'map': 525, 'versus': 2440, 'burst': 2967, 'odd_images': 111}
+
+== Muestra de preguntas ==
+Counter({'year': 18125, 'director': 10361, 'year_slider': 8708, 'cast': 8228, 'cast_intruder': 8036, 'composer': 7958, 'clues': 7456, 'clues_prog': 7449, 'pick2_cast': 7379, 'writer': 4364, 'typed_clues': 3116, 'actor_by_character': 2707, 'character': 2589, 'country': 2478, 'burst_actor': 2192, 'book_author': 2148, 'match_cast': 1609, 'versus_year': 1538, 'filmed_in': 1430, 'awards': 1125, 'location_photo': 1045, 'versus_duration': 902, 'match_dir': 842, 'pick2_director': 750, 'longest': 738, 'burst_director': 709, 'map': 525, 'based_on': 433, 'saga_order': 135, 'odd_images': 111, 'saga_next': 73, 'burst_oscar': 55, 'still': 18, 'music_film': 17, 'music_piece': 17, 'burst_spanish': 11})
+[actor_by_character d2] ¿Quién da vida a Hércules Poirot en «Muerte en el Nilo»?
+   Glenda Jackson | Gene Hackman | Alec Baldwin | Peter Ustinov
+   -> 3
+[actor_by_character d1] ¿Quién da vida a Peter Quill/Star-Lord en «Guardianes de la Galaxia Vol. 2»?
+   Russell Crowe | Chris Pratt | Jennifer Aniston | Mariah Carey
+   -> 1
+[actor_by_character d3] ¿Quién da vida a Angélique de Sancé de Monteloup en «Angélique, marquise des anges»?
+   Tony Randall | Betsy Blair | Aaron Spelling | Michèle Mercier
+   -> 3
+[awards d1] «El curioso caso de Benjamin Button» ganó el Oscar a la mejor película.
+   Verdadero | Falso
+   -> 1
+[awards d1] «The Man with the Golden Gun» ganó el Oscar a la mejor película.
+   Verdadero | Falso
+   -> 1
+[awards d1] «1917» ganó el Oscar a la mejor película.
+   Verdadero | Falso
+   -> 1
+[based_on d2] ¿En qué obra literaria se basa «La bella y la bestia» (2017)?
+   «Homefront» | «Memorias de una geisha» | «White Oleander» | «La Belle et la Bête»
+   -> 3
+[based_on d3] ¿En qué obra literaria se basa «El último patriota» (1998)?
+   «El ventanal» | «The Last Canadian» | «The Indian in the Cupboard» | «Un paseo por el bosque»
+   -> 1
+[based_on d2] ¿En qué obra literaria se basa «Múnich» (2005)?
+   «Decamerón» | «Captain Bligh and Mr. Christian» | «Bent» | «Vengeance»
+   -> 3
+[book_author d3] «Tenemos que hablar de Kevin» (2011) adapta una obra literaria. ¿Quién la escribió?
+   Jack Finney | Daniel Quinn | Lionel Shriver | Chris Van Allsburg
+   -> 2
+[book_author d3] «Fletch, el camaleón» (1985) adapta una obra literaria. ¿Quién la escribió?
+   Josephine Hart | Walter Farley | Rick Moody | Gregory Mcdonald
+   -> 3
+[book_author d3] «Fahrenheit 451» (1966) adapta una obra literaria. ¿Quién la escribió?
+   Mijaíl Bulgákov | William Golding | Thomas Hardy | Ray Bradbury
+   -> 3
+[burst_actor d2] Verdadero o falso: ¿sale Michael Bay en cada una de estas películas?
+   «Han Solo: una historia de Star Wars» (2018) | «Transformers: La era de la extinción» (2014) | «Ralph Breaks the Internet» (2018) | «Cincuenta sombras de Grey» (2015) | «Bad Boys Para Siempre» (2020)
+   -> [False, True, False, False, True]
+[burst_actor d2] Verdadero o falso: ¿sale Maureen O'Hara en cada una de estas películas?
+   «Marty» (1955) | «Canción del sur» (1946) | «La diligencia» (1939) | «¡Qué verde era mi valle!» (1941) | «The Quiet Man» (1952)
+   -> [False, False, False, True, True]
+[burst_actor d2] Verdadero o falso: ¿sale Jon Bon Jovi en cada una de estas películas?
+   «A League of Their Own» (1992) | «Cadena de favores» (2000) | «U-571» (2000) | «48 horas más» (1990) | «Super Mario Bros.» (1993)
+   -> [False, True, True, False, False]
+[burst_director d2] Verdadero o falso: ¿dirigió F. Gary Gray cada una de estas películas?
+   «Poderosa Afrodita» (1995) | «The Negotiator» (1998) | «Letras Expícitas» (2015) | «Law Abiding Citizen» (2009) | «Battlefield Earth» (2000)
+   -> [False, True, True, True, False]
+[burst_director d2] Verdadero o falso: ¿dirigió Timur Bekmambetov cada una de estas películas?
+   «Top Secret!» (1984) | «Wanted» (2008) | «Over the Top» (1987) | «Guardianes de la noche» (2004) | «Abraham Lincoln: cazador de vampiros» (2012)
+   -> [False, True, False, True, True]
+[burst_director d2] Verdadero o falso: ¿dirigió Clarence Brown cada una de estas películas?
+   «Murder!» (1930) | «Skippy» (1931) | «Young and Innocent» (1937) | «Alma libre» (1931) | «Anna Christie» (1930)
+   -> [False, False, False, True, True]
+[burst_oscar d2] Verdadero o falso: ¿ganó el Oscar a la mejor película?
+   «M» (1931) | «El paciente inglés» (1996) | «La señora Miniver» (1942) | «Snow White and the Seven Dwarfs» (1937) | «El gran dictador» (1940)
+   -> [False, True, True, False, False]
+[burst_oscar d2] Verdadero o falso: ¿ganó el Oscar a la mejor película?
+   «Música maestro» (1946) | «Spellbound» (1945) | «El mayor espectáculo del mundo» (1952) | «Everything Everywhere All at Once» (2022) | «12 Años de esclavitud» (2013)
+   -> [False, False, True, True, True]
+[burst_oscar d2] Verdadero o falso: ¿ganó el Oscar a la mejor película?
+   «El Señor de los Anillos: el retorno del Rey» (2003) | «Cimarrón» (1931) | «Eva al desnudo» (1950) | «Fantasía» (1940) | «Amanecer» (1927)
+   -> [True, True, True, False, False]
+[burst_spanish d2] Verdadero o falso: ¿es una película española?
+   «Lo imposible» (2012) | «Léon» (1994) | «La brújula dorada» (2007) | «La mala educación» (2004) | «REC» (2007)
+   -> [True, False, False, True, True]
+[burst_spanish d2] Verdadero o falso: ¿es una película española?
+   «El espíritu de la colmena» (1973) | «Mysterious Skin» (2004) | «The Cabin in the Woods» (2012) | «El laberinto del fauno» (2006) | «The Fall Guy» (2024)
+   -> [True, False, False, True, False]
+[burst_spanish d2] Verdadero o falso: ¿es una película española?
+   «La rosa tatuada» (1955) | «Atrapa la bandera» (2015) | «¡Átame!» (1989) | «Julia» (1977) | «El hoyo» (2019)
+   -> [False, True, True, False, True]
+[cast d3] ¿Quién aparece en el reparto de «Envy» (2004)?
+   Isabelle Adjani | Rachel Weisz | «Weird Al» Yankovic | Robert Duvall
+   -> 1
+[cast d2] ¿Quién aparece en el reparto de «El libro de la selva» (1942)?
+   Sabu | J. Carrol Naish | Colin Clive | Ella Raines
+   -> 0
+[cast d1] ¿Quién aparece en el reparto de «The 39 Steps» (1935)?
+   Judy Garland | Marlene Dietrich | Alfred Hitchcock | Humphrey Bogart
+   -> 2
+[cast_intruder d3] ¿Qué actor o actriz NO aparece en «La divorciada» (1930)?
+   Béla Lugosi | Robert Montgomery | Chester Morris | Norma Shearer
+   -> 0
+[cast_intruder d3] ¿Qué actor o actriz NO aparece en «El mito» (2005)?
+   Mallika Sherawat | Kim Hee-sun | Selena Gomez | Jackie Chan
+   -> 2
+[cast_intruder d2] ¿Qué actor o actriz NO aparece en «Solaris» (2002)?
+   George Clooney | Viola Davis | Andrew Garfield | Natascha McElhone
+   -> 2
+[character d2] ¿A qué personaje interpreta Zita Johann en «La momia»?
+   Elizabeth Lavenza | Cleopatra | Marquis St. Evremonde | Anck-Su-Namun
+   -> 3
+[character d3] ¿A qué personaje interpreta Karen David en «El rey escorpión: el ascenso de un guerrero»?
+   Herman J. Mankiewicz | Judas Iscariote | Layla | Klára
+   -> 2
+[character d1] ¿A qué personaje interpreta Jim Carrey en «Ace Ventura Latin»?
+   Dorian Gray | Ace Ventura | Michael "Crocodile" Dundee | Abbé de Coulmier
+   -> 1
+[clues d3] 🎬 1995 · 🎥 Dirigida por Chris Columbus · ⭐ Con Robin Williams. ¿Qué película es?
+   «Nueve meses» | «Hoffa» | «Sliver» | «Jamón, jamón»
+   -> 0
+[clues d3] 🎬 2017 · 🎥 Dirigida por Michael Cuesta · ⭐ Con Michael Keaton. ¿Qué película es?
+   «American Assassin» | «Ride Along» | «El transportador recargado» | «Jane Got a Gun»
+   -> 0
+[clues d3] 🎬 1933 · 🎥 Dirigida por Thornton Freeland · ⭐ Con Fred Astaire. ¿Qué película es?
+   «Satanás» | «White Zombie» | «Volando a Río» | «Mata Hari»
+   -> 2
+[clues_prog d3] Adivina la película: las pistas van apareciendo. ¡Cuanto antes aciertes, más puntos!
+   «Lucía y el sexo» | «Zamani barayé masti asbha» | «Chasing Liberty» | «El hotel del millón de dólares»
+   -> 2
+[clues_prog d3] Adivina la película: las pistas van apareciendo. ¡Cuanto antes aciertes, más puntos!
+   «Las aventuras de Jeremiah Johnson» | «Ludwig» | «Flor de cactus» | «The Parallax View»
+   -> 0
+[clues_prog d3] Adivina la película: las pistas van apareciendo. ¡Cuanto antes aciertes, más puntos!
+   «This Is the End» | «The Gangster Squad» | «The Tomb» | «Pixeles»
+   -> 3
+[composer d3] ¿Quién compuso la banda sonora de «New Jack City» (1991)?
+   Sylvester Levay | Michel Colombier | Detto Mariano | Antoine Duhamel
+   -> 1
+[composer d3] ¿Quién compuso la banda sonora de «Parpadea dos veces» (2024)?
+   Mowg | Chanda Dancy | Evgueni Galperine | Living Things
+   -> 1
+[composer d2] ¿Quién compuso la banda sonora de «2 Fast 2 Furious» (2003)?
+   Stephen Schwartz | David A. Stewart | Marcus Miller | David Arnold
+   -> 3
+[country d3] ¿De qué país es «Kapoor & Sons» (2016)?
+   RAE de Hong Kong (China) | Rusia | Brasil | India
+   -> 3
+[country d3] ¿De qué país es «La insoportable levedad del ser» (1988)?
+   Corea del Sur | Estados Unidos | India | Suecia
+   -> 1
+[country d3] ¿De qué país es «Viaje al centro de la Tierra», de Eric Brevig (2008)?
+   Nueva Zelanda | Polonia | Estados Unidos | Francia
+   -> 2
+[director d3] ¿Quién dirigió «New Jack City» (1991)?
+   J. Lee Thompson | Ruggero Deodato | Mario Van Peebles | Hal Ashby
+   -> 2
+[director d3] ¿Quién dirigió «Innocent Blood» (1992)?
+   John Landis | John Waters | Albert Brooks | Paweł Pawlikowski
+   -> 0
+[director d3] ¿Quién dirigió «Tinker Bell and the Legend of the NeverBeast» (2014)?
+   Chris Kentis | David McNally | Charles Herman-Wurmfeld | Steve Loter
+   -> 3
+[filmed_in d3] ¿En cuál de estos países se rodó parte de «Hairspray» (2007)?
+   Japón | Argentina | Bélgica | Canadá
+   -> 3
+[filmed_in d2] ¿En cuál de estos países se rodó parte de «Paths of Glory» (1957)?
+   Suecia | Nueva Zelanda | Brasil | Alemania
+   -> 3
+[filmed_in d3] ¿En cuál de estos países se rodó parte de «Last Holiday» (2006)?
+   China | Corea del Sur | Chequia | RAE de Hong Kong (China)
+   -> 2
+[location_photo d2] 📍 ¿Qué película se rodó en este lugar?
+   «Misery» | «Siete años en el Tíbet» | «Kuch Kuch Hota Hai» | «Home Alone 3»
+   -> 1
+[location_photo d2] 📍 ¿Qué película se rodó en este lugar?
+   «Black Swan» | «El hobbit: un viaje inesperado» | «Iron Man 2» | «2012»
+   -> 2
+[location_photo d2] 📍 ¿Qué película se rodó en este lugar? (la imagen se va aclarando)
+   «2001: A Space Odyssey» | «Dr. No» | «Charlotte's Web» | «El Bueno, el Malo y el Feo»
+   -> 0
+[longest d2] ¿Cuál de estas películas dura más?
+   «A Shot in the Dark» | «Becket» | «La caída del Imperio romano» | «Fantômas»
+   -> 2
+[longest d3] ¿Cuál de estas películas dura más?
+   «Quest for Camelot» | «The Negotiator» | «Dil Se» | «Cosas que importan»
+   -> 2
+[longest d2] ¿Cuál de estas películas dura más?
+   «Badlands» | «Frankenstein» | «28 Years Later» | «Bugonia»
+   -> 1
+[map d2] 🗺️ Sitúa en el mapa un lugar donde se rodó «Thor: Love and Thunder» (2022)
+   
+   -> {'lat': -33.892, 'lon': 151.229, 'alts': []}
+[map d2] 🗺️ Sitúa en el mapa un lugar donde se rodó «Exodus: Dioses y reyes» (2014)
+   
+   -> {'lat': 37.0186, 'lon': -2.4447, 'alts': [{'lat': 28.4, 'lon': -14.0}]}
+[map d3] 🗺️ Sitúa en el mapa un lugar donde se rodó «Backrooms» (2026)
+   
+   -> {'lat': 49.2608, 'lon': -123.1139, 'alts': []}
+[match_cast d2] Une cada actor con su personaje en «Venom: Carnage liberado» (2021)
+   Tom Hardy | Woody Harrelson | Michelle Williams
+   -> [0, 2, 1]
+[match_cast d2] Une cada actor con su personaje en «Nacido el 4 de julio» (1989)
+   David Herman | Tom Cruise | Willem Dafoe
+   -> [2, 0, 1]
+[match_cast d3] Une cada actor con su personaje en «Germinal» (1993)
+   Gérard Depardieu | Miou-Miou | Renaud Séchan | Yolande Moreau
+   -> [2, 0, 1, 3]
+[match_dir d3] Une cada película con su director o directora
+   «The Hunchback of Notre Dame II» (2002) | «Vantage Point» (2008) | «Murder Mystery» (2019) | «Courage Under Fire» (1996)
+   -> [2, 0, 1, 3]
+[match_dir d3] Une cada película con su director o directora
+   «Face/Off» (1997) | «Ladyhawke» (1985) | «Las cenizas de Ángela» (1999) | «Los Increíbles» (2004)
+   -> [3, 0, 1, 2]
+[match_dir d3] Une cada película con su director o directora
+   «Wild Card» (2015) | «The 39 Steps» (1935) | «Barco Fantasma» (2002) | «Cocaine Bear» (2023)
+   -> [1, 0, 2, 3]
+[music_film d2] 🎵 Escucha: ¿en qué película famosa suena esta pieza?
+   «Fantasía» | «Metrópolis» | «Qué bello es vivir» | «Eva al desnudo»
+   -> 0
+[music_film d2] 🎵 Escucha: ¿en qué película famosa suena esta pieza?
+   «El Brazo de Brillantes» | «Manhattan» | «Easy Rider» | «Close Encounters of the Third Kind»
+   -> 1
+[music_film d2] 🎵 Escucha: ¿en qué película famosa suena esta pieza?
+   «El jorobado de Notre Dame» | «12 Años de esclavitud» | «El pianista» | «Rock Dog»
+   -> 2
+[music_piece d2] 🎵 Suena en «2001: A Space Odyssey». ¿Qué pieza es?
+   La danza de las horas (Amilcare Ponchielli) | Boléro (Maurice Ravel) | Concierto para piano n.º 2 (Serguéi Rajmáninov) | El Danubio azul (Johann Strauss II)
+   -> 3
+[music_piece d2] 🎵 Suena en «The Royal Tenenbaums». ¿Qué pieza es?
+   Gymnopédie n.º 1 (Erik Satie) | Así habló Zaratustra (Richard Strauss) | La danza de las horas (Amilcare Ponchielli) | Ave María de Schubert (Franz Schubert)
+   -> 0
+[music_piece d2] 🎵 Suena en «Fantasía». ¿Qué pieza es?
+   Rapsodia en azul (George Gershwin) | Gymnopédie n.º 1 (Erik Satie) | El aprendiz de brujo (Paul Dukas) | Adagietto de la Quinta sinfonía (Gustav Mahler)
+   -> 2
+[odd_images d3] 📍 Tres de estas fotos son lugares de rodaje de «Spectre» (2015). ¿Cuál NO?
+   Foto 1 | Foto 2 | Foto 3 | Foto 4
+   -> 1
+[odd_images d3] 📍 Tres de estas fotos son lugares de rodaje de «Me Before You» (2016). ¿Cuál NO?
+   Foto 1 | Foto 2 | Foto 3 | Foto 4
+   -> 2
+[odd_images d3] 📍 Tres de estas fotos son lugares de rodaje de «Love Actually» (2003). ¿Cuál NO?
+   Foto 1 | Foto 2 | Foto 3 | Foto 4
+   -> 2
+[pick2_cast d3] Elige los DOS actores que salen en «Solamente se vive una vez» (1996)
+   Kevin Costner | Keira Knightley | Cameron Diaz | Harvey Keitel | Jason Bateman
+   -> [2, 3]
+[pick2_cast d3] Elige los DOS actores que salen en «The Campaign» (2012)
+   Mick Jagger | Amy Adams | Robert Redford | Will Ferrell | John Goodman
+   -> [3, 4]
+[pick2_cast d3] Elige los DOS actores que salen en «Marketa Lazarová» (1967)
+   Enrico Maria Salerno | Patrick Magee | Magda Vášáryová | Giorgio Albertazzi | Vladimír Menšík
+   -> [2, 4]
+[pick2_director d2] Elige las DOS películas dirigidas por Serguéi Bodrov
+   «El séptimo hijo» (2014) | «Mongol» (2007) | «Jay y Bob el Silencioso contraatacan» (2001) | «Halloween: la maldición de Michael Myers» (1995) | «Dil Se» (1998)
+   -> [0, 1]
+[pick2_director d2] Elige las DOS películas dirigidas por Timur Bekmambetov
+   «Wanted» (2008) | «Star Trek: Némesis» (2002) | «Dos Policías Rebeldes» (1995) | «Scream 3» (2000) | «Guardianes de la noche» (2004)
+   -> [0, 4]
+[pick2_director d2] Elige las DOS películas dirigidas por Travis Knight
+   «Shooter» (2007) | «Red Dragon» (2002) | «Kubo and the Two Strings» (2016) | «Transformers Bumblebee: The Movie» (2018) | «Elizabeth» (1998)
+   -> [2, 3]
+[saga_next d2] En la saga «The Fast and the Furious», ¿qué película llegó justo después de «2 Fast 2 Furious» (2003)?
+   «The Faith of the Furious» | «The Fast and the Furious» | «The Fast and the Furious: Tokyo Drift» | «Fast Five»
+   -> 2
+[saga_next d3] En la saga «The Exorcist», ¿qué película llegó justo después de «Exorcista II: el hereje» (1977)?
+   «Película sin título de El exorcista» | «El exorcista: el comienzo» | «El Exorcista III» | «El exorcista»
+   -> 2
+[saga_next d2] En la saga «Alvin and the Chipmunks», ¿qué película llegó justo después de «Alvin and the Chipmunks» (2007)?
+   «Alvin y las ardillas: Aventura sobre ruedas» | «Alvin y las ardillas 3» | «Alvin y las ardillas 2» | «Jagten»
+   -> 2
+[saga_order d3] Saga «Terrifier»: ordena estas películas por fecha de estreno.
+   «Terrifier 2» | «Terrifier» | «Terrifier 3»
+   -> [1, 0, 2]
+[saga_order d3] Saga «The Texas Chainsaw Massacre»: ordena estas películas por fecha de estreno.
+   «The Texas Chainsaw Massacre 2» | «Leatherface: Texas Chainsaw Massacre III» | «The Texas Chainsaw Massacre: The Next Generation» | «The Texas Chainsaw Massacre»
+   -> [0, 1, 2, 3]
+[saga_order d3] Saga «Police Academy»: ordena estas películas por fecha de estreno.
+   «Police Academy: Mission to Moscow» | «Police Academy 5: Assignment Miami Beach» | «Police Academy 6: City Under Siege» | «Police Academy 3: Back in Training»
+   -> [3, 1, 2, 0]
+[still d3] 🎞️ ¿A qué película pertenece esta imagen? (la imagen se va aclarando)
+   «Quo vadis?» | «A Daughter of the Gods» | «A Fool There Was» | «Ana Karenina»
+   -> 0
+[still d2] 🎞️ ¿A qué película pertenece esta imagen? (la imagen se va aclarando)
+   «El circo» | «Nosferatu, el vampiro» | «El acorazado Potemkin» | «Metrópolis»
+   -> 1
+[still d3] 🎞️ ¿A qué película pertenece esta imagen? (la imagen se va aclarando)
+   «The Bank» | «Dr. Mabuse, der Spieler-Ein Bild der Zeit» | «20,000 Leagues Under the Sea» | «The Masquerader»
+   -> 2
+[typed_clues d3] 🎬 2005 · 🎥 Noah Baumbach · ⭐ Alexandra Daddario
+Escribe el título de la película
+   
+   -> {'accept': ['The Squid and the Whale']}
+[typed_clues d3] 🎬 2025 · 🎥 Jon M. Chu · ⭐ Ariana Grande
+Escribe el título de la película
+   
+   -> {'accept': ['Wicked: For Good']}
+[typed_clues d3] 🎬 1948 · 🎥 Akira Kurosawa · ⭐ Toshirō Mifune
+Escribe el título de la película
+   
+   -> {'accept': ['El ángel ebrio', 'Drunken Angel']}
+[versus_duration d2] ¿Cuál de estas dos películas dura más?
+   «Hello, Dolly!» (1969) | «Gato negro, gato blanco» (1998)
+   -> 0
+[versus_duration d2] ¿Cuál de estas dos películas dura más?
+   «Mulan 2» (2004) | «Everest» (2015)
+   -> 1
+[versus_duration d2] ¿Cuál de estas dos películas dura más?
+   «Emojimovie: Express Yourself» (2017) | «Joyeux Noël» (2005)
+   -> 1
+[versus_year d2] ¿Cuál de estas dos películas se estrenó antes?
+   «Bloodshot» | «The Wicker Man»
+   -> 1
+[versus_year d2] ¿Cuál de estas dos películas se estrenó antes?
+   «The Space Between Us» | «Dune: Part Three»
+   -> 0
+[versus_year d2] ¿Cuál de estas dos películas se estrenó antes?
+   «Friends with benefits» | «The Running Man»
+   -> 1
+[writer d2] ¿Quién escribió el guion de «300: Rise of an Empire» (2014)?
+   John Krasinski | Zack Snyder | Terrence Malick | Jane Campion
+   -> 1
+[writer d3] ¿Quién escribió el guion de «The Pope of Greenwich Village» (1984)?
+   Alex Jacobs | Vincent Patrick | Lawrence D. Cohen | Kenneth Ross
+   -> 1
+[writer d2] ¿Quién escribió el guion de «The Princess Bride» (1987)?
+   Ettore Scola | William Goldman | Alistair MacLean | David Brin
+   -> 1
+[year d3] «La vida por delante» se estrenó en 2024.
+   Verdadero | Falso
+   -> 1
+[year d3] ¿En qué década se estrenó «Simply Irresistible»?
+   Años 60 (1960) | Años 80 (1980) | Años 90 (1990) | Años 10 (2010)
+   -> 2
+[year d1] «La diligencia» se estrenó en 1943.
+   Verdadero | Falso
+   -> 1
+[year_slider d2] ¿En qué año se estrenó «Austin Powers: International Man of Mystery»?
+   
+   -> {'year': 1997}
+[year_slider d3] ¿En qué año se estrenó «Medianoche en el Jardín del Bien y del Mal»?
+   
+   -> {'year': 1997}
+[year_slider d3] ¿En qué año se estrenó «Caminando con Dinosaurios»?
+   
+   -> {'year': 2013}
+
+== Motivos de descarte ==
+[('opción vacía (es)', 117), ('opción vacía (en)', 117), ('duplicada', 17), ('opciones repetidas (en)', 14), ('opciones repetidas (es)', 13), ('títulos aceptados incorrectos', 10), ('rango del slider incorrecto', 3), ('otra película comparte título', 1)]
+Calendario: 2027-01-01 → 2027-12-31 (365 retos)
+  2027-01-01  multimedia 5/10
+  2027-01-02  multimedia 5/10
+  2027-01-03  multimedia 4/10  ⚠ menos de 5
+  2027-01-04  multimedia 5/10
+  2027-01-05  multimedia 5/10
+  2027-01-06  multimedia 5/10
+  2027-01-07  multimedia 5/10  ⚠ menos de 7
+  2027-01-08  multimedia 5/10
+  2027-01-09  multimedia 4/10  ⚠ menos de 5
+  2027-01-10  multimedia 4/10  ⚠ menos de 5
+  2027-01-11  multimedia 4/10  ⚠ menos de 5
+  2027-01-12  multimedia 4/10  ⚠ menos de 5
+  2027-01-13  multimedia 2/10  ⚠ menos de 5
+  2027-01-14  multimedia 4/10  ⚠ menos de 7
+  2027-01-15  multimedia 4/10  ⚠ menos de 5
+  2027-01-16  multimedia 4/10  ⚠ menos de 5
+  2027-01-17  multimedia 4/10  ⚠ menos de 5
+  2027-01-18  multimedia 4/10  ⚠ menos de 5
+  2027-01-19  multimedia 4/10  ⚠ menos de 5
+  2027-01-20  multimedia 2/10  ⚠ menos de 5
+  2027-01-21  multimedia 4/10  ⚠ menos de 7
+  2027-01-22  multimedia 4/10  ⚠ menos de 5
+  2027-01-23  multimedia 4/10  ⚠ menos de 5
+  2027-01-24  multimedia 2/10  ⚠ menos de 5
+  2027-01-25  multimedia 4/10  ⚠ menos de 5
+  2027-01-26  multimedia 4/10  ⚠ menos de 5
+  2027-01-27  multimedia 2/10  ⚠ menos de 5
+  2027-01-28  multimedia 4/10  ⚠ menos de 7
+  2027-01-29  multimedia 4/10  ⚠ menos de 5
+  2027-01-30  multimedia 4/10  ⚠ menos de 5
+  2027-01-31  multimedia 4/10  ⚠ menos de 5
+  2027-02-01  multimedia 4/10  ⚠ menos de 5
+  2027-02-02  multimedia 4/10  ⚠ menos de 5
+  2027-02-03  multimedia 2/10  ⚠ menos de 5
+  2027-02-04  multimedia 4/10  ⚠ menos de 7
+  2027-02-05  multimedia 3/10  ⚠ menos de 5
+  2027-02-06  multimedia 3/10  ⚠ menos de 5
+  2027-02-07  multimedia 2/10  ⚠ menos de 5
+  2027-02-08  multimedia 3/10  ⚠ menos de 5
+  2027-02-09  multimedia 3/10  ⚠ menos de 5
+  2027-02-10  multimedia 1/10  ⚠ menos de 5
+  2027-02-11  multimedia 3/10  ⚠ menos de 7
+  2027-02-12  multimedia 3/10  ⚠ menos de 5
+  2027-02-13  multimedia 3/10  ⚠ menos de 5
+  2027-02-14  multimedia 3/10  ⚠ menos de 5
+  2027-02-15  multimedia 3/10  ⚠ menos de 5
+  2027-02-16  multimedia 3/10  ⚠ menos de 5
+  2027-02-17  multimedia 1/10  ⚠ menos de 5
+  2027-02-18  multimedia 3/10  ⚠ menos de 7
+  2027-02-19  multimedia 3/10  ⚠ menos de 5
+  2027-02-20  multimedia 3/10  ⚠ menos de 5
+  2027-02-21  multimedia 3/10  ⚠ menos de 5
+  2027-02-22  multimedia 3/10  ⚠ menos de 5
+  2027-02-23  multimedia 3/10  ⚠ menos de 5
+  2027-02-24  multimedia 1/10  ⚠ menos de 5
+  2027-02-25  multimedia 3/10  ⚠ menos de 7
+  2027-02-26  multimedia 3/10  ⚠ menos de 5
+  2027-02-27  multimedia 3/10  ⚠ menos de 5
+  2027-02-28  multimedia 0/10  ⚠ menos de 5
+  2027-03-01  multimedia 3/10  ⚠ menos de 5
+  2027-03-02  multimedia 3/10  ⚠ menos de 5
+  2027-03-03  multimedia 4/10  ⚠ menos de 5
+  2027-03-04  multimedia 4/10  ⚠ menos de 7
+  2027-03-05  multimedia 4/10  ⚠ menos de 5
+  2027-03-06  multimedia 4/10  ⚠ menos de 5
+  2027-03-07  multimedia 2/10  ⚠ menos de 5
+  2027-03-08  multimedia 4/10  ⚠ menos de 5
+  2027-03-09  multimedia 5/10
+  2027-03-10  multimedia 4/10  ⚠ menos de 5
+  2027-03-11  multimedia 4/10  ⚠ menos de 7
+  2027-03-12  multimedia 4/10  ⚠ menos de 5
+  2027-03-13  multimedia 3/10  ⚠ menos de 5
+  2027-03-14  multimedia 3/10  ⚠ menos de 5
+  2027-03-15  multimedia 3/10  ⚠ menos de 5
+  2027-03-16  multimedia 4/10  ⚠ menos de 5
+  2027-03-17  multimedia 2/10  ⚠ menos de 5
+  2027-03-18  multimedia 3/10  ⚠ menos de 7
+  2027-03-19  multimedia 4/10  ⚠ menos de 5
+  2027-03-20  multimedia 3/10  ⚠ menos de 5
+  2027-03-21  multimedia 3/10  ⚠ menos de 5
+  2027-03-22  multimedia 4/10  ⚠ menos de 5
+  2027-03-23  multimedia 4/10  ⚠ menos de 5
+  2027-03-24  multimedia 3/10  ⚠ menos de 5
+  2027-03-25  multimedia 4/10  ⚠ menos de 7
+  2027-03-26  multimedia 3/10  ⚠ menos de 5
+  2027-03-27  multimedia 4/10  ⚠ menos de 5
+  2027-03-28  multimedia 3/10  ⚠ menos de 5
+  2027-03-29  multimedia 4/10  ⚠ menos de 5
+  2027-03-30  multimedia 4/10  ⚠ menos de 5
+  2027-03-31  multimedia 2/10  ⚠ menos de 5
+  2027-04-01  multimedia 4/10  ⚠ menos de 7
+  2027-04-02  multimedia 4/10  ⚠ menos de 5
+  2027-04-03  multimedia 4/10  ⚠ menos de 5
+  2027-04-04  multimedia 3/10  ⚠ menos de 5
+  2027-04-05  multimedia 3/10  ⚠ menos de 5
+  2027-04-06  multimedia 4/10  ⚠ menos de 5
+  2027-04-07  multimedia 2/10  ⚠ menos de 5
+  2027-04-08  multimedia 4/10  ⚠ menos de 7
+  2027-04-09  multimedia 3/10  ⚠ menos de 5
+  2027-04-10  multimedia 3/10  ⚠ menos de 5
+  2027-04-11  multimedia 3/10  ⚠ menos de 5
+  2027-04-12  multimedia 3/10  ⚠ menos de 5
+  2027-04-13  multimedia 4/10  ⚠ menos de 5
+  2027-04-14  multimedia 2/10  ⚠ menos de 5
+  2027-04-15  multimedia 3/10  ⚠ menos de 7
+  2027-04-16  multimedia 4/10  ⚠ menos de 5
+  2027-04-17  multimedia 3/10  ⚠ menos de 5
+  2027-04-18  multimedia 0/10  ⚠ menos de 5
+  2027-04-19  multimedia 3/10  ⚠ menos de 5
+  2027-04-20  multimedia 3/10  ⚠ menos de 5
+  2027-04-21  multimedia 2/10  ⚠ menos de 5
+  2027-04-22  multimedia 3/10  ⚠ menos de 7
+  2027-04-23  multimedia 3/10  ⚠ menos de 5
+  2027-04-24  multimedia 3/10  ⚠ menos de 5
+  2027-04-25  multimedia 3/10  ⚠ menos de 5
+  2027-04-26  multimedia 3/10  ⚠ menos de 5
+  2027-04-27  multimedia 3/10  ⚠ menos de 5
+  2027-04-28  multimedia 1/10  ⚠ menos de 5
+  2027-04-29  multimedia 3/10  ⚠ menos de 7
+  2027-04-30  multimedia 3/10  ⚠ menos de 5
+  2027-05-01  multimedia 3/10  ⚠ menos de 5
+  2027-05-02  multimedia 0/10  ⚠ menos de 5
+  2027-05-03  multimedia 3/10  ⚠ menos de 5
+  2027-05-04  multimedia 4/10  ⚠ menos de 5
+  2027-05-05  multimedia 1/10  ⚠ menos de 5
+  2027-05-06  multimedia 4/10  ⚠ menos de 7
+  2027-05-07  multimedia 3/10  ⚠ menos de 5
+  2027-05-08  multimedia 3/10  ⚠ menos de 5
+  2027-05-09  multimedia 3/10  ⚠ menos de 5
+  2027-05-10  multimedia 4/10  ⚠ menos de 5
+  2027-05-11  multimedia 3/10  ⚠ menos de 5
+  2027-05-12  multimedia 1/10  ⚠ menos de 5
+  2027-05-13  multimedia 3/10  ⚠ menos de 7
+  2027-05-14  multimedia 3/10  ⚠ menos de 5
+  2027-05-15  multimedia 3/10  ⚠ menos de 5
+  2027-05-16  multimedia 3/10  ⚠ menos de 5
+  2027-05-17  multimedia 3/10  ⚠ menos de 5
+  2027-05-18  multimedia 3/10  ⚠ menos de 5
+  2027-05-19  multimedia 2/10  ⚠ menos de 5
+  2027-05-20  multimedia 3/10  ⚠ menos de 7
+  2027-05-21  multimedia 3/10  ⚠ menos de 5
+  2027-05-22  multimedia 4/10  ⚠ menos de 5
+  2027-05-23  multimedia 2/10  ⚠ menos de 5
+  2027-05-24  multimedia 3/10  ⚠ menos de 5
+  2027-05-25  multimedia 4/10  ⚠ menos de 5
+  2027-05-26  multimedia 1/10  ⚠ menos de 5
+  2027-05-27  multimedia 4/10  ⚠ menos de 7
+  2027-05-28  multimedia 3/10  ⚠ menos de 5
+  2027-05-29  multimedia 4/10  ⚠ menos de 5
+  2027-05-30  multimedia 3/10  ⚠ menos de 5
+  2027-05-31  multimedia 3/10  ⚠ menos de 5
+  2027-06-01  multimedia 4/10  ⚠ menos de 5
+  2027-06-02  multimedia 1/10  ⚠ menos de 5
+  2027-06-03  multimedia 3/10  ⚠ menos de 7
+  2027-06-04  multimedia 3/10  ⚠ menos de 5
+  2027-06-05  multimedia 3/10  ⚠ menos de 5
+  2027-06-06  multimedia 3/10  ⚠ menos de 5
+  2027-06-07  multimedia 3/10  ⚠ menos de 5
+  2027-06-08  multimedia 3/10  ⚠ menos de 5
+  2027-06-09  multimedia 1/10  ⚠ menos de 5
+  2027-06-10  multimedia 3/10  ⚠ menos de 7
+  2027-06-11  multimedia 3/10  ⚠ menos de 5
+  2027-06-12  multimedia 4/10  ⚠ menos de 5
+  2027-06-13  multimedia 3/10  ⚠ menos de 5
+  2027-06-14  multimedia 3/10  ⚠ menos de 5
+  2027-06-15  multimedia 3/10  ⚠ menos de 5
+  2027-06-16  multimedia 2/10  ⚠ menos de 5
+  2027-06-17  multimedia 3/10  ⚠ menos de 7
+  2027-06-18  multimedia 3/10  ⚠ menos de 5
+  2027-06-19  multimedia 4/10  ⚠ menos de 5
+  2027-06-20  multimedia 3/10  ⚠ menos de 5
+  2027-06-21  multimedia 3/10  ⚠ menos de 5
+  2027-06-22  multimedia 3/10  ⚠ menos de 5
+  2027-06-23  multimedia 1/10  ⚠ menos de 5
+  2027-06-24  multimedia 3/10  ⚠ menos de 7
+  2027-06-25  multimedia 4/10  ⚠ menos de 5
+  2027-06-26  multimedia 3/10  ⚠ menos de 5
+  2027-06-27  multimedia 3/10  ⚠ menos de 5
+  2027-06-28  multimedia 3/10  ⚠ menos de 5
+  2027-06-29  multimedia 3/10  ⚠ menos de 5
+  2027-06-30  multimedia 1/10  ⚠ menos de 5
+  2027-07-01  multimedia 3/10  ⚠ menos de 7
+  2027-07-02  multimedia 3/10  ⚠ menos de 5
+  2027-07-03  multimedia 3/10  ⚠ menos de 5
+  2027-07-04  multimedia 3/10  ⚠ menos de 5
+  2027-07-05  multimedia 3/10  ⚠ menos de 5
+  2027-07-06  multimedia 3/10  ⚠ menos de 5
+  2027-07-07  multimedia 1/10  ⚠ menos de 5
+  2027-07-08  multimedia 4/10  ⚠ menos de 7
+  2027-07-09  multimedia 3/10  ⚠ menos de 5
+  2027-07-10  multimedia 3/10  ⚠ menos de 5
+  2027-07-11  multimedia 1/10  ⚠ menos de 5
+  2027-07-12  multimedia 4/10  ⚠ menos de 5
+  2027-07-13  multimedia 3/10  ⚠ menos de 5
+  2027-07-14  multimedia 1/10  ⚠ menos de 5
+  2027-07-15  multimedia 3/10  ⚠ menos de 7
+  2027-07-16  multimedia 3/10  ⚠ menos de 5
+  2027-07-17  multimedia 3/10  ⚠ menos de 5
+  2027-07-18  multimedia 3/10  ⚠ menos de 5
+  2027-07-19  multimedia 4/10  ⚠ menos de 5
+  2027-07-20  multimedia 3/10  ⚠ menos de 5
+  2027-07-21  multimedia 2/10  ⚠ menos de 5
+  2027-07-22  multimedia 3/10  ⚠ menos de 7
+  2027-07-23  multimedia 3/10  ⚠ menos de 5
+  2027-07-24  multimedia 3/10  ⚠ menos de 5
+  2027-07-25  multimedia 2/10  ⚠ menos de 5
+  2027-07-26  multimedia 4/10  ⚠ menos de 5
+  2027-07-27  multimedia 3/10  ⚠ menos de 5
+  2027-07-28  multimedia 1/10  ⚠ menos de 5
+  2027-07-29  multimedia 3/10  ⚠ menos de 7
+  2027-07-30  multimedia 3/10  ⚠ menos de 5
+  2027-07-31  multimedia 3/10  ⚠ menos de 5
+  2027-08-01  multimedia 3/10  ⚠ menos de 5
+  2027-08-02  multimedia 4/10  ⚠ menos de 5
+  2027-08-03  multimedia 3/10  ⚠ menos de 5
+  2027-08-04  multimedia 2/10  ⚠ menos de 5
+  2027-08-05  multimedia 3/10  ⚠ menos de 7
+  2027-08-06  multimedia 3/10  ⚠ menos de 5
+  2027-08-07  multimedia 3/10  ⚠ menos de 5
+  2027-08-08  multimedia 3/10  ⚠ menos de 5
+  2027-08-09  multimedia 3/10  ⚠ menos de 5
+  2027-08-10  multimedia 3/10  ⚠ menos de 5
+  2027-08-11  multimedia 2/10  ⚠ menos de 5
+  2027-08-12  multimedia 3/10  ⚠ menos de 7
+  2027-08-13  multimedia 3/10  ⚠ menos de 5
+  2027-08-14  multimedia 3/10  ⚠ menos de 5
+  2027-08-15  multimedia 2/10  ⚠ menos de 5
+  2027-08-16  multimedia 4/10  ⚠ menos de 5
+  2027-08-17  multimedia 3/10  ⚠ menos de 5
+  2027-08-18  multimedia 1/10  ⚠ menos de 5
+  2027-08-19  multimedia 3/10  ⚠ menos de 7
+  2027-08-20  multimedia 3/10  ⚠ menos de 5
+  2027-08-21  multimedia 3/10  ⚠ menos de 5
+  2027-08-22  multimedia 3/10  ⚠ menos de 5
+  2027-08-23  multimedia 4/10  ⚠ menos de 5
+  2027-08-24  multimedia 3/10  ⚠ menos de 5
+  2027-08-25  multimedia 1/10  ⚠ menos de 5
+  2027-08-26  multimedia 3/10  ⚠ menos de 7
+  2027-08-27  multimedia 3/10  ⚠ menos de 5
+  2027-08-28  multimedia 3/10  ⚠ menos de 5
+  2027-08-29  multimedia 3/10  ⚠ menos de 5
+  2027-08-30  multimedia 3/10  ⚠ menos de 5
+  2027-08-31  multimedia 3/10  ⚠ menos de 5
+  2027-09-01  multimedia 1/10  ⚠ menos de 5
+  2027-09-02  multimedia 3/10  ⚠ menos de 7
+  2027-09-03  multimedia 3/10  ⚠ menos de 5
+  2027-09-04  multimedia 3/10  ⚠ menos de 5
+  2027-09-05  multimedia 3/10  ⚠ menos de 5
+  2027-09-06  multimedia 3/10  ⚠ menos de 5
+  2027-09-07  multimedia 3/10  ⚠ menos de 5
+  2027-09-08  multimedia 1/10  ⚠ menos de 5
+  2027-09-09  multimedia 3/10  ⚠ menos de 7
+  2027-09-10  multimedia 3/10  ⚠ menos de 5
+  2027-09-11  multimedia 3/10  ⚠ menos de 5
+  2027-09-12  multimedia 3/10  ⚠ menos de 5
+  2027-09-13  multimedia 3/10  ⚠ menos de 5
+  2027-09-14  multimedia 3/10  ⚠ menos de 5
+  2027-09-15  multimedia 1/10  ⚠ menos de 5
+  2027-09-16  multimedia 4/10  ⚠ menos de 7
+  2027-09-17  multimedia 3/10  ⚠ menos de 5
+  2027-09-18  multimedia 3/10  ⚠ menos de 5
+  2027-09-19  multimedia 2/10  ⚠ menos de 5
+  2027-09-20  multimedia 3/10  ⚠ menos de 5
+  2027-09-21  multimedia 3/10  ⚠ menos de 5
+  2027-09-22  multimedia 1/10  ⚠ menos de 5
+  2027-09-23  multimedia 3/10  ⚠ menos de 7
+  2027-09-24  multimedia 3/10  ⚠ menos de 5
+  2027-09-25  multimedia 3/10  ⚠ menos de 5
+  2027-09-26  multimedia 3/10  ⚠ menos de 5
+  2027-09-27  multimedia 4/10  ⚠ menos de 5
+  2027-09-28  multimedia 4/10  ⚠ menos de 5
+  2027-09-29  multimedia 2/10  ⚠ menos de 5
+  2027-09-30  multimedia 3/10  ⚠ menos de 7
+  2027-10-01  multimedia 3/10  ⚠ menos de 5
+  2027-10-02  multimedia 4/10  ⚠ menos de 5
+  2027-10-03  multimedia 0/10  ⚠ menos de 5
+  2027-10-04  multimedia 3/10  ⚠ menos de 5
+  2027-10-05  multimedia 3/10  ⚠ menos de 5
+  2027-10-06  multimedia 1/10  ⚠ menos de 5
+  2027-10-07  multimedia 4/10  ⚠ menos de 7
+  2027-10-08  multimedia 3/10  ⚠ menos de 5
+  2027-10-09  multimedia 3/10  ⚠ menos de 5
+  2027-10-10  multimedia 3/10  ⚠ menos de 5
+  2027-10-11  multimedia 3/10  ⚠ menos de 5
+  2027-10-12  multimedia 3/10  ⚠ menos de 5
+  2027-10-13  multimedia 1/10  ⚠ menos de 5
+  2027-10-14  multimedia 3/10  ⚠ menos de 7
+  2027-10-15  multimedia 3/10  ⚠ menos de 5
+  2027-10-16  multimedia 3/10  ⚠ menos de 5
+  2027-10-17  multimedia 1/10  ⚠ menos de 5
+  2027-10-18  multimedia 3/10  ⚠ menos de 5
+  2027-10-19  multimedia 3/10  ⚠ menos de 5
+  2027-10-20  multimedia 1/10  ⚠ menos de 5
+  2027-10-21  multimedia 3/10  ⚠ menos de 7
+  2027-10-22  multimedia 3/10  ⚠ menos de 5
+  2027-10-23  multimedia 3/10  ⚠ menos de 5
+  2027-10-24  multimedia 1/10  ⚠ menos de 5
+  2027-10-25  multimedia 4/10  ⚠ menos de 5
+  2027-10-26  multimedia 3/10  ⚠ menos de 5
+  2027-10-27  multimedia 1/10  ⚠ menos de 5
+  2027-10-28  multimedia 3/10  ⚠ menos de 7
+  2027-10-29  multimedia 3/10  ⚠ menos de 5
+  2027-10-30  multimedia 3/10  ⚠ menos de 5
+  2027-10-31  multimedia 3/10  ⚠ menos de 5
+  2027-11-01  multimedia 3/10  ⚠ menos de 5
+  2027-11-02  multimedia 3/10  ⚠ menos de 5
+  2027-11-03  multimedia 1/10  ⚠ menos de 5
+  2027-11-04  multimedia 3/10  ⚠ menos de 7
+  2027-11-05  multimedia 3/10  ⚠ menos de 5
+  2027-11-06  multimedia 3/10  ⚠ menos de 5
+  2027-11-07  multimedia 0/10  ⚠ menos de 5
+  2027-11-08  multimedia 3/10  ⚠ menos de 5
+  2027-11-09  multimedia 3/10  ⚠ menos de 5
+  2027-11-10  multimedia 1/10  ⚠ menos de 5
+  2027-11-11  multimedia 3/10  ⚠ menos de 7
+  2027-11-12  multimedia 3/10  ⚠ menos de 5
+  2027-11-13  multimedia 4/10  ⚠ menos de 5
+  2027-11-14  multimedia 1/10  ⚠ menos de 5
+  2027-11-15  multimedia 4/10  ⚠ menos de 5
+  2027-11-16  multimedia 3/10  ⚠ menos de 5
+  2027-11-17  multimedia 1/10  ⚠ menos de 5
+  2027-11-18  multimedia 3/10  ⚠ menos de 7
+  2027-11-19  multimedia 3/10  ⚠ menos de 5
+  2027-11-20  multimedia 3/10  ⚠ menos de 5
+  2027-11-21  multimedia 3/10  ⚠ menos de 5
+  2027-11-22  multimedia 3/10  ⚠ menos de 5
+  2027-11-23  multimedia 4/10  ⚠ menos de 5
+  2027-11-24  multimedia 1/10  ⚠ menos de 5
+  2027-11-25  multimedia 3/10  ⚠ menos de 7
+  2027-11-26  multimedia 3/10  ⚠ menos de 5
+  2027-11-27  multimedia 3/10  ⚠ menos de 5
+  2027-11-28  multimedia 0/10  ⚠ menos de 5
+  2027-11-29  multimedia 3/10  ⚠ menos de 5
+  2027-11-30  multimedia 3/10  ⚠ menos de 5
+  2027-12-01  multimedia 1/10  ⚠ menos de 5
+  2027-12-02  multimedia 3/10  ⚠ menos de 7
+  2027-12-03  multimedia 3/10  ⚠ menos de 5
+  2027-12-04  multimedia 3/10  ⚠ menos de 5
+  2027-12-05  multimedia 2/10  ⚠ menos de 5
+  2027-12-06  multimedia 3/10  ⚠ menos de 5
+  2027-12-07  multimedia 3/10  ⚠ menos de 5
+  2027-12-08  multimedia 1/10  ⚠ menos de 5
+  2027-12-09  multimedia 3/10  ⚠ menos de 7
+  2027-12-10  multimedia 3/10  ⚠ menos de 5
+  2027-12-11  multimedia 3/10  ⚠ menos de 5
+  2027-12-12  multimedia 0/10  ⚠ menos de 5
+  2027-12-13  multimedia 3/10  ⚠ menos de 5
+  2027-12-14  multimedia 4/10  ⚠ menos de 5
+  2027-12-15  multimedia 1/10  ⚠ menos de 5
+  2027-12-16  multimedia 3/10  ⚠ menos de 7
+  2027-12-17  multimedia 3/10  ⚠ menos de 5
+  2027-12-18  multimedia 3/10  ⚠ menos de 5
+  2027-12-19  multimedia 1/10  ⚠ menos de 5
+  2027-12-20  multimedia 4/10  ⚠ menos de 5
+  2027-12-21  multimedia 3/10  ⚠ menos de 5
+  2027-12-22  multimedia 1/10  ⚠ menos de 5
+  2027-12-23  multimedia 3/10  ⚠ menos de 7
+  2027-12-24  multimedia 3/10  ⚠ menos de 5
+  2027-12-25  multimedia 3/10  ⚠ menos de 5
+  2027-12-26  multimedia 0/10  ⚠ menos de 5
+  2027-12-27  multimedia 3/10  ⚠ menos de 5
+  2027-12-28  multimedia 3/10  ⚠ menos de 5
+  2027-12-29  multimedia 1/10  ⚠ menos de 5
+  2027-12-30  multimedia 3/10  ⚠ menos de 7
+  2027-12-31  multimedia 2/10  ⚠ menos de 5
